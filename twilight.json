@@ -5957,7 +5957,7 @@
                     "icon": "sicon-list",
                     "type": "items",
                     "label": "طريقة عرض المحتوى",
-                    "format": "radio-list",
+                    "format": "dropdown-list",
                     "source": "Manual",
                     "options": [
                         {
@@ -23688,10 +23688,10 @@
                     "type": "string",
                     "icon": "sicon-calendar-date",
                     "label": "نهاية العرض",
-                    "format": "datetime",
+                    "format": "text",
                     "value": null,
                     "required": true,
-                    "description": null,
+                    "description": "اكتب التاريخ والوقت بهذا الشكل: 2026-12-31T23:59",
                     "key": "9af3cff4-bc5b-4da0-8297-73331692095e"
                 },
                 {
@@ -24003,10 +24003,10 @@
                     "type": "string",
                     "icon": "sicon-calendar-date",
                     "label": "نهاية العرض (اختياري)",
-                    "format": "datetime",
+                    "format": "text",
                     "value": null,
                     "required": false,
-                    "description": "يظهر عدّاد أسفل السعر ويختفي تلقائياً عند انتهاء الوقت",
+                    "description": "يظهر عدّاد أسفل السعر ويختفي تلقائياً عند انتهاء الوقت — اكتب التاريخ بهذا الشكل: 2026-12-31T23:59",
                     "key": "0ef676ff-9644-40e6-97ab-1ed367042786"
                 },
                 {
