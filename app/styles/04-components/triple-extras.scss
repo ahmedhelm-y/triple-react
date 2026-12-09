@@ -1277,3 +1277,20 @@
   flex-direction: column;
   gap: 0.75rem;
 }
+
+/* The 3.0.x horizontal card sizes its image ~224px wide — too much for the
+   ~325px sidebar, so image (224) + content (175) overflow the card and the
+   content column spills past its edge. Pin the image to a narrow track and let
+   the content take the rest (with min-width:0 so it can shrink). */
+.collection-sidebar .s-product-card-horizontal {
+  .s-product-card-image {
+    flex: 0 0 104px;
+    width: 104px;
+    max-width: 104px;
+  }
+
+  .s-product-card-content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}

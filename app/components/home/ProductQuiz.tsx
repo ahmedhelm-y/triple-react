@@ -97,7 +97,9 @@ export const ProductQuiz = memo(function ProductQuiz({ data }: { data: ProductQu
   const rootRef = useRef<HTMLDivElement>(null);
   const [screen, setScreen] = useState<'intro' | 'steps' | 'result'>('intro');
   const [step, setStep] = useState(0);
-  const [picks, setPicks] = useState<string[]>([]);
+  // the chosen ANSWER INDEX per question (not the category id: two answers can
+  // share a category — or have none — so index is what makes a pick unique).
+  const [picks, setPicks] = useState<number[]>([]);
   const [categories, setCategories] = useState<number[] | null>(null);
   const busyRef = useRef(false);
 
@@ -116,20 +118,24 @@ export const ProductQuiz = memo(function ProductQuiz({ data }: { data: ProductQu
   }, [keepInView]);
 
   const finish = useCallback(
-    (allPicks: string[]) => {
-      const ids = [...new Set(allPicks.filter(Boolean))].map((id) => (/^\d+$/.test(id) ? Number(id) : id));
+    (answerIdx: number[]) => {
+      // map each question's chosen answer index to its linked category id
+      const cats = answerIdx
+        .map((ai, qi) => questions[qi]?.answers[ai]?.cat || '')
+        .filter(Boolean);
+      const ids = [...new Set(cats)].map((id) => (/^\d+$/.test(id) ? Number(id) : id));
       setCategories(ids.filter((id): id is number => typeof id === 'number'));
       setScreen('result');
       requestAnimationFrame(keepInView);
     },
-    [keepInView]
+    [keepInView, questions]
   );
 
   const pick = useCallback(
-    (index: number, answer: Answer) => {
+    (index: number, answerIndex: number) => {
       if (busyRef.current) return;
       const next = picks.slice(0, index);
-      next[index] = answer.cat || '';
+      next[index] = answerIndex;
       setPicks(next);
       busyRef.current = true;
       // a short pause so the check mark is seen before the next question
@@ -215,9 +221,9 @@ export const ProductQuiz = memo(function ProductQuiz({ data }: { data: ProductQu
                       type="button"
                       className="tr-quiz__answer"
                       key={ai}
-                      aria-pressed={picks[qi] != null && picks[qi] === answer.cat ? 'true' : 'false'}
+                      aria-pressed={picks[qi] === ai ? 'true' : 'false'}
                       data-cat={answer.cat}
-                      onClick={() => pick(qi, answer)}
+                      onClick={() => pick(qi, ai)}
                     >
                       <span className="tr-quiz__answer-mark" aria-hidden="true">
                         <i className="sicon-check" />

@@ -918,6 +918,22 @@ salla-gifting {
   --salla-fast-checkout-button-border-radius: 9999px;
 }
 
+/* The widget's label (`[slot=widget-label]`) ships as display:block, so its
+   wallet icon and "Buy now" text stack and spill past the pill (3.0.x). Lay them
+   out inline and centered, with the icon at a sane size. */
+.s-add-product-button-mini-checkout-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
 /* The deferred loader wraps `salla-add-product-button` in a bare <div> that
    doesn't pick up the button's own `w-full`, so it collapses to the pill's
    intrinsic width. Stretch that wrapper to the bar; the button inside already
