@@ -73,7 +73,11 @@ export const ReviewWall = memo(function ReviewWall({ data }: ReviewWallProps) {
   if (!voices.length) return null;
 
   const average = Math.round((voices.reduce((s, v) => s + v.stars, 0) / voices.length) * 10) / 10;
-  const moving = data.moving !== false && voices.length > 2;
+  // The moving wall repeats each column's cards; it only looks right when every
+  // column holds a few cards. With few reviews the repeats stack visibly, so we
+  // fall back to a static, non-duplicated grid until there are enough (>= 6, i.e.
+  // at least two per column).
+  const moving = data.moving !== false && voices.length >= 6;
   const columns: Voice[][] = [[], [], []];
   voices.forEach((v, i) => columns[i % 3].push(v));
 

@@ -8,11 +8,13 @@
   align-items:center;
   display:grid;
   gap:2rem;
+  margin-inline:auto;
+  max-width:1060px;
 }
 
 @media (min-width:768px) {
   .tr-spotlight__grid {
-    gap:3.5rem;
+    gap:3rem;
     grid-template-columns:repeat(2, minmax(0, 1fr));
   }
 
@@ -26,27 +28,35 @@
   aspect-ratio:1;
   display:flex;
   justify-content:center;
+  margin-inline:auto;
+  max-width:420px;
   position:relative;
+  width:100%;
 }
 
 .tr-spotlight__circle {
   background:var(--spot);
   border-radius:50%;
-  inset:6%;
+  inset:0;
   position:absolute;
   transition:transform .6s cubic-bezier(.2,.7,.2,1);
 }
 
 .tr-spotlight__visual:hover .tr-spotlight__circle {
-  transform:scale(1.04);
+  transform:scale(1.03);
 }
 
+/* The picture fills a circular medallion so any product photo — a transparent
+   cutout or a full lifestyle shot — reads as one consistent shape on the --spot
+   ring, instead of a bare rectangle floating over the circle. */
 .tr-spotlight__img {
-  filter:drop-shadow(0 24px 30px rgba(0,0,0,.18));
-  max-height:82%;
-  max-width:82%;
-  object-fit:contain;
+  aspect-ratio:1;
+  border-radius:50%;
+  box-shadow:0 20px 38px rgba(0,0,0,.18);
+  height:88%;
+  object-fit:cover;
   position:relative;
+  width:88%;
 }
 
 .tr-spotlight__img:not([src]) {
@@ -126,6 +136,7 @@
   align-items:flex-start;
   color:var(--store-text-primary);
   display:flex;
+  font-size:1rem;
   gap:.65rem;
   line-height:1.6;
 }
