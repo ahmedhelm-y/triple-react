@@ -916,6 +916,12 @@ salla-gifting {
    from out here wins. */
 .s-add-product-button-main .s-add-product-button-mini-checkout {
   --salla-fast-checkout-button-border-radius: 9999px;
+  /* Match the add-to-cart pill's border (Salla review: "add-to-cart and buy-now
+     have different borders"). Add-to-cart is `.s-button-btn` with a 1.2px primary
+     border; give the buy-now the same brown border + width so the two read as a
+     consistent filled-primary / outlined-secondary pair instead of mismatched. */
+  --salla-fast-checkout-button-border-color: var(--color-primary);
+  --salla-fast-checkout-button-border-width: 1.2px;
 }
 
 /* The widget's label (`[slot=widget-label]`) ships as display:block, so its

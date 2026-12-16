@@ -1294,3 +1294,28 @@
     min-width: 0;
   }
 }
+
+/* Product-page title actions — share + wishlist beside the title (Salla review:
+   "favourite and share icons stuck together; share icons overlap the
+   background"). The two sat flush with no gap, and the share trigger had a
+   transparent background and no border, so its icon blended into the page while
+   the wishlist button was a white circular chip. Give them a gap and make the
+   share trigger the same 2.5rem white circle. Desktop only — on mobile these
+   relocate to the gallery bar and product.scss hides this copy. */
+.product-details__title-actions {
+  gap: 0.5rem;
+  align-items: center;
+
+  .s-social-share-wrapper > button,
+  .s-social-share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    border: 1px solid #e5e7eb;
+    background-color: #fff;
+    color: #374151;
+  }
+}
