@@ -173,3 +173,89 @@ a.tr-mosaic__tile:hover .tr-mosaic__img {
     grid-column:1 / -1;
   }
 }
+
+/* ============================
+   Editable banner content — a merchant writes the eyebrow / title / subtitle /
+   button as real (translatable) text over the picture, or over a colour / gradient
+   background when no picture is uploaded, instead of baking the words into the image.
+   ============================ */
+
+/* colour / gradient background behind a text-only tile */
+.tr-mosaic__fill {
+  background:var(--store-bg-secondary, #f3efe7);
+  inset:0;
+  position:absolute;
+  z-index:0;
+}
+
+/* text-only tiles grow with their text and keep a comfortable minimum height */
+.tr-mosaic__tile--plain {
+  display:flex;
+  min-height:clamp(10rem, 16vw, 15rem);
+}
+
+.tr-mosaic__overlay {
+  align-items:flex-start;
+  display:flex;
+  flex-direction:column;
+  gap:.5rem;
+  inset:0;
+  justify-content:flex-end;
+  padding:clamp(1rem, 2.4vw, 2rem);
+  position:absolute;
+  z-index:2;
+}
+
+/* on a text-only tile the overlay sits in flow so the tile can grow with it */
+.tr-mosaic__tile--plain .tr-mosaic__overlay {
+  position:relative;
+  width:100%;
+}
+
+/* a readability scrim only when the text sits over a photo */
+.tr-mosaic__tile--rich:not(.tr-mosaic__tile--plain) .tr-mosaic__overlay {
+  background:linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,.08) 55%, transparent);
+}
+
+.tr-mosaic__tile--light .tr-mosaic__overlay { color:#fff; }
+.tr-mosaic__tile--dark .tr-mosaic__overlay { color:#111827; }
+
+.tr-mosaic__eyebrow {
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.12em;
+  opacity:.92;
+  text-transform:uppercase;
+}
+
+.tr-mosaic__title {
+  font-size:clamp(1.3rem, 2.1vw, 2rem);
+  font-weight:800;
+  line-height:1.15;
+  margin:0;
+  max-width:20ch;
+}
+
+.tr-mosaic__subtitle {
+  font-size:.95rem;
+  line-height:1.5;
+  max-width:34ch;
+  opacity:.92;
+}
+
+.tr-mosaic__btn {
+  align-items:center;
+  align-self:flex-start;
+  background:var(--color-primary);
+  border-radius:999px;
+  color:var(--color-primary-reverse, #fff);
+  display:inline-flex;
+  font-size:.875rem;
+  font-weight:700;
+  margin-top:.35rem;
+  padding:.5rem 1.15rem;
+}
+
+a.tr-mosaic__tile:hover .tr-mosaic__btn {
+  filter:brightness(1.06);
+}

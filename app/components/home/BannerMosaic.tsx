@@ -50,14 +50,37 @@ export const BannerMosaic = memo(function BannerMosaic({ data }: BannerMosaicPro
       const v = field(item, key);
       return typeof v === 'string' ? v : '';
     };
-    const out: { picture: string; caption: string; target: string }[] = [];
+    const out: {
+      picture: string;
+      bgColor: string;
+      bgColor2: string;
+      textTheme: 'light' | 'dark';
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      buttonLabel: string;
+      caption: string;
+      target: string;
+    }[] = [];
     for (const item of raw) {
       const english = str(item, 'picture_english');
       const picture = lang === 'en' && english ? english : str(item, 'picture');
-      if (!picture) continue;
+      const bgColor = str(item, 'bg_color');
+      const eyebrow = pickLang(field(item, 'eyebrow') as MultiLang, lang);
+      const title = pickLang(field(item, 'title') as MultiLang, lang);
+      const caption = pickLang(field(item, 'caption') as MultiLang, lang);
+      // A tile needs something to show: an image, a background colour, or text.
+      if (!picture && !bgColor && !title && !eyebrow && !caption) continue;
       out.push({
         picture,
-        caption: pickLang(field(item, 'caption') as MultiLang, lang),
+        bgColor,
+        bgColor2: str(item, 'bg_color_2'),
+        textTheme: resolveOption(field(item, 'text_theme'), ['light', 'dark'] as const, 'light'),
+        eyebrow,
+        title,
+        subtitle: pickLang(field(item, 'subtitle') as MultiLang, lang),
+        buttonLabel: pickLang(field(item, 'button_label') as MultiLang, lang),
+        caption,
         target: asUrl(field(item, 'target')),
       });
     }
@@ -81,23 +104,52 @@ export const BannerMosaic = memo(function BannerMosaic({ data }: BannerMosaicPro
         style={{ '--tiles': n } as CSSProperties}
       >
         {tiles.map((tile, i) => {
+          const rich = !!(tile.eyebrow || tile.title || tile.subtitle || tile.buttonLabel);
+          const fillStyle: CSSProperties | undefined = tile.bgColor
+            ? {
+                background: tile.bgColor2
+                  ? `linear-gradient(135deg, ${tile.bgColor}, ${tile.bgColor2})`
+                  : tile.bgColor,
+              }
+            : undefined;
+          const className =
+            `tr-mosaic__tile tr-mosaic__tile--${tile.textTheme}` +
+            (rich ? ' tr-mosaic__tile--rich' : '') +
+            (tile.picture ? '' : ' tr-mosaic__tile--plain');
           const inner = (
             <>
-              <img className="tr-mosaic__img" src={tile.picture} alt={tile.caption} loading="lazy" decoding="async" />
-              {tile.caption && (
+              {tile.picture ? (
+                <img
+                  className="tr-mosaic__img"
+                  src={tile.picture}
+                  alt={tile.title || tile.caption}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span className="tr-mosaic__fill" style={fillStyle} aria-hidden="true" />
+              )}
+              {rich ? (
+                <span className="tr-mosaic__overlay">
+                  {tile.eyebrow && <span className="tr-mosaic__eyebrow">{tile.eyebrow}</span>}
+                  {tile.title && <span className="tr-mosaic__title">{tile.title}</span>}
+                  {tile.subtitle && <span className="tr-mosaic__subtitle">{tile.subtitle}</span>}
+                  {tile.buttonLabel && <span className="tr-mosaic__btn">{tile.buttonLabel}</span>}
+                </span>
+              ) : tile.caption ? (
                 <span className="tr-mosaic__caption">
                   <span>{tile.caption}</span>
                   {tile.target && <i className="sicon-arrow-left ltr:rotate-180" aria-hidden="true" />}
                 </span>
-              )}
+              ) : null}
             </>
           );
           return tile.target ? (
-            <Link key={i} className="tr-mosaic__tile" to={tile.target}>
+            <Link key={i} className={className} to={tile.target}>
               {inner}
             </Link>
           ) : (
-            <div key={i} className="tr-mosaic__tile">
+            <div key={i} className={className}>
               {inner}
             </div>
           );
