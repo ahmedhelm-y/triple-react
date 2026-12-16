@@ -246,14 +246,24 @@ a.tr-mosaic__tile:hover .tr-mosaic__img {
 .tr-mosaic__btn {
   align-items:center;
   align-self:flex-start;
-  background:var(--color-primary);
   border-radius:999px;
-  color:var(--color-primary-reverse, #fff);
   display:inline-flex;
   font-size:.875rem;
   font-weight:700;
   margin-top:.35rem;
   padding:.5rem 1.15rem;
+}
+
+/* the button contrasts with the background, not the brand colour, so it stays
+   legible on a dark/brown fill (light theme) or a pale fill (dark theme). */
+.tr-mosaic__tile--light .tr-mosaic__btn {
+  background:#fff;
+  color:#1a1a1a;
+}
+
+.tr-mosaic__tile--dark .tr-mosaic__btn {
+  background:#111827;
+  color:#fff;
 }
 
 a.tr-mosaic__tile:hover .tr-mosaic__btn {

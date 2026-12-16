@@ -324,15 +324,69 @@
         "phone_flow": "stack",
         "tiles": [
           {
-            "picture": "https://cdn.files.salla.network/homepage/1384584890/a32c6c06-f928-4665-a96e-d8ca64cf192e-original.webp",
+            "bg_color": "#5a3d2b",
+            "bg_color_2": "#8b5e3c",
+            "text_theme": "light",
+            "eyebrow": {
+              "ar": "زيوت عطرية",
+              "en": "Perfume Oils"
+            },
+            "title": {
+              "ar": "طبيعة نقية ومركّزة",
+              "en": "Pure Nature, Highly Concentrated"
+            },
+            "subtitle": {
+              "ar": "زيوت مركّزة تدوم طوال اليوم",
+              "en": "Concentrated oils that last all day"
+            },
+            "button_label": {
+              "ar": "تسوّق الزيوت",
+              "en": "Shop Oils"
+            },
             "target": "#"
           },
           {
-            "picture": "https://cdn.files.salla.network/homepage/1384584890/2d747e90-4bab-4381-8537-bb8de33bd85c-original.webp",
+            "bg_color": "#2a1d16",
+            "bg_color_2": "#4a3528",
+            "text_theme": "light",
+            "eyebrow": {
+              "ar": "دهن العود",
+              "en": "Oud Oil"
+            },
+            "title": {
+              "ar": "عطر الشرق قطرة بقطرة",
+              "en": "The Scent of the East, Drop by Drop"
+            },
+            "subtitle": {
+              "ar": "عود معتّق بعناية فائقة",
+              "en": "Carefully aged oud"
+            },
+            "button_label": {
+              "ar": "اكتشف العود",
+              "en": "Discover Oud"
+            },
             "target": "#"
           },
           {
-            "picture": "https://cdn.files.salla.network/homepage/1384584890/64640281-38f2-4d95-9d0f-5d2fe1c7d30d-original.webp",
+            "bg_color": "#7a5a2e",
+            "bg_color_2": "#a67c3d",
+            "text_theme": "light",
+            "eyebrow": {
+              "ar": "عطور فرنسية",
+              "en": "French Perfumes"
+            },
+            "title": {
+              "ar": "أناقة تفوح في كل لحظة",
+              "en": "Elegance in Every Moment"
+            },
+            "subtitle": {
+              "ar": "عطور فاخرة للرجال والنساء",
+              "en": "Luxury perfumes for men and women"
+            },
+            "button_label": {
+              "ar": "تسوّق العطور",
+              "en": "Shop Perfumes"
+            },
             "target": "#"
           }
         ],
