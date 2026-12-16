@@ -409,30 +409,81 @@
               "ar": "العطور",
               "en": "Perfumes"
             },
-            "icon": "https://cdn.files.salla.network/other/1384584890/8088f7c8-e2b6-42f9-b308-2ae7a2f464c2-original.webp",
+            "icon": "https://cdn.files.salla.network/products/1384584890/0c88b9a5-61ab-4e7e-9533-5f8d6d72fae6-original.webp",
             "category": 1637543073,
-            "banner": "https://cdn.files.salla.network/other/1384584890/8088f7c8-e2b6-42f9-b308-2ae7a2f464c2-original.webp",
-            "banner_en": "https://cdn.files.salla.network/other/1384584890/8088f7c8-e2b6-42f9-b308-2ae7a2f464c2-original.webp"
+            "banner": "https://cdn.files.salla.network/products/1384584890/0c88b9a5-61ab-4e7e-9533-5f8d6d72fae6-original.webp",
+            "banner_en": "https://cdn.files.salla.network/products/1384584890/0c88b9a5-61ab-4e7e-9533-5f8d6d72fae6-original.webp",
+            "banner_eyebrow": {
+              "ar": "تشكيلة العطور",
+              "en": "Perfume Collection"
+            },
+            "banner_title": {
+              "ar": "أناقة تفوح في كل لحظة",
+              "en": "Elegance in Every Moment"
+            },
+            "banner_subtitle": {
+              "ar": "عطور فاخرة للرجال والنساء",
+              "en": "Luxury fragrances for men and women"
+            },
+            "banner_button": {
+              "ar": "تسوّق العطور",
+              "en": "Shop Perfumes"
+            },
+            "banner_text_theme": "light"
           },
           {
             "title": {
               "ar": "العود",
               "en": "Oud"
             },
-            "icon": "https://cdn.files.salla.network/other/1384584890/cf83672c-85fd-41e1-98ee-ec1407d42699-original.webp",
+            "icon": "https://cdn.files.salla.network/products/1384584890/edb98603-e544-4302-935a-1fb4adc85efc-original.webp",
             "category": 223095459,
-            "banner": "https://cdn.files.salla.network/other/1384584890/cf83672c-85fd-41e1-98ee-ec1407d42699-original.webp",
-            "banner_en": "https://cdn.files.salla.network/other/1384584890/cf83672c-85fd-41e1-98ee-ec1407d42699-original.webp"
+            "banner": "https://cdn.files.salla.network/products/1384584890/edb98603-e544-4302-935a-1fb4adc85efc-original.webp",
+            "banner_en": "https://cdn.files.salla.network/products/1384584890/edb98603-e544-4302-935a-1fb4adc85efc-original.webp",
+            "banner_eyebrow": {
+              "ar": "عطر الشرق",
+              "en": "Scent of the East"
+            },
+            "banner_title": {
+              "ar": "دهن العود الفاخر",
+              "en": "Premium Oud"
+            },
+            "banner_subtitle": {
+              "ar": "عود معتّق بعناية فائقة",
+              "en": "Aged oud, crafted with care"
+            },
+            "banner_button": {
+              "ar": "اكتشف العود",
+              "en": "Discover Oud"
+            },
+            "banner_text_theme": "light"
           },
           {
             "title": {
               "ar": "الزيوت العطرية",
               "en": "Perfume Oils"
             },
-            "icon": "https://cdn.files.salla.network/other/1384584890/73c3f8ff-c4fd-4d2b-aed2-0fb8e11bf55c-original.webp",
+            "icon": "https://cdn.files.salla.network/products/1384584890/4d579b27-3792-4977-af6c-c0df24fa98f0-original.webp",
             "category": 862391202,
-            "banner": "https://cdn.files.salla.network/other/1384584890/73c3f8ff-c4fd-4d2b-aed2-0fb8e11bf55c-original.webp",
-            "banner_en": "https://cdn.files.salla.network/other/1384584890/73c3f8ff-c4fd-4d2b-aed2-0fb8e11bf55c-original.webp"
+            "banner": "https://cdn.files.salla.network/products/1384584890/4d579b27-3792-4977-af6c-c0df24fa98f0-original.webp",
+            "banner_en": "https://cdn.files.salla.network/products/1384584890/4d579b27-3792-4977-af6c-c0df24fa98f0-original.webp",
+            "banner_eyebrow": {
+              "ar": "زيوت مركّزة",
+              "en": "Concentrated Oils"
+            },
+            "banner_title": {
+              "ar": "طبيعة نقية ومركّزة",
+              "en": "Pure, Concentrated Nature"
+            },
+            "banner_subtitle": {
+              "ar": "زيوت عطرية تدوم طوال اليوم",
+              "en": "Perfume oils that last all day"
+            },
+            "banner_button": {
+              "ar": "تسوّق الزيوت",
+              "en": "Shop Oils"
+            },
+            "banner_text_theme": "light"
           }
         ],
         "position": 7,

@@ -5,7 +5,7 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { product as productApi } from '@salla.sa/twilight-theme-engine/api/product';
 import { SallaProductsList, ProductsListSkeleton } from '@salla.sa/twilight-components-react';
 import { ProductCard } from '../product';
-import { pickLang, type MultiLang } from '../../lib/homeBlockData';
+import { pickLang, resolveOption, type MultiLang } from '../../lib/homeBlockData';
 
 /**
  * `category-tabs` home block — a banner with category tabs; tapping a tab swaps
@@ -42,6 +42,11 @@ interface ResolvedCatTab {
   banner?: string;
   catId: number | null;
   url: string;
+  bannerEyebrow?: string;
+  bannerTitle?: string;
+  bannerSubtitle?: string;
+  bannerButton?: string;
+  bannerTextTheme: 'light' | 'dark';
 }
 
 export interface CategoryTabsData {
@@ -98,7 +103,18 @@ export const CategoryTabs = memo(function CategoryTabs({ data }: { data: Categor
       | string
       | undefined;
     const url = (catObj?.url as string) || '#';
-    return { title, icon: tabField(item, 'icon') as string | undefined, banner, catId, url };
+    return {
+      title,
+      icon: tabField(item, 'icon') as string | undefined,
+      banner,
+      catId,
+      url,
+      bannerEyebrow: pickLang(tabField(item, 'banner_eyebrow') as MultiLang, lang) || undefined,
+      bannerTitle: pickLang(tabField(item, 'banner_title') as MultiLang, lang) || undefined,
+      bannerSubtitle: pickLang(tabField(item, 'banner_subtitle') as MultiLang, lang) || undefined,
+      bannerButton: pickLang(tabField(item, 'banner_button') as MultiLang, lang) || undefined,
+      bannerTextTheme: resolveOption(tabField(item, 'banner_text_theme'), ['light', 'dark'] as const, 'light'),
+    };
   });
 
   if (!tabs.length) return null;
@@ -115,7 +131,10 @@ export const CategoryTabs = memo(function CategoryTabs({ data }: { data: Categor
       <div className={`category-tabs${sticky ? ' is-sticky' : ''}`} {...(sticky ? { 'data-sticky': '' } : {})}>
         <div className="category-tabs__area">
           <div className="category-tabs__banner">
-            <a className="category-tabs__banner-link" href={activeTab.url}>
+            <a
+              className={`category-tabs__banner-link category-tabs__banner-link--${activeTab.bannerTextTheme}`}
+              href={activeTab.url}
+            >
               {activeTab.banner ? (
                 <img
                   className="category-tabs__banner-img"
@@ -123,6 +142,25 @@ export const CategoryTabs = memo(function CategoryTabs({ data }: { data: Categor
                   alt={activeTab.title}
                   loading="lazy"
                 />
+              ) : null}
+              {activeTab.bannerEyebrow ||
+              activeTab.bannerTitle ||
+              activeTab.bannerSubtitle ||
+              activeTab.bannerButton ? (
+                <div className="category-tabs__banner-overlay">
+                  {activeTab.bannerEyebrow ? (
+                    <span className="category-tabs__banner-eyebrow">{activeTab.bannerEyebrow}</span>
+                  ) : null}
+                  {activeTab.bannerTitle ? (
+                    <span className="category-tabs__banner-title">{activeTab.bannerTitle}</span>
+                  ) : null}
+                  {activeTab.bannerSubtitle ? (
+                    <span className="category-tabs__banner-subtitle">{activeTab.bannerSubtitle}</span>
+                  ) : null}
+                  {activeTab.bannerButton ? (
+                    <span className="category-tabs__banner-btn">{activeTab.bannerButton}</span>
+                  ) : null}
+                </div>
               ) : null}
             </a>
           </div>
