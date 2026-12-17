@@ -183,8 +183,10 @@ export function buildFontCss(s: Settings): string {
 export function buildColorModeScript(s: Settings): string {
   const switcher = !!s?.dark_mode_switcher;
   const fixedDark = !!s?.dark_mode;
-  const defaultMode = esc(s?.default_mode) || 'light';
+  // Triple is a dark-first luxury theme: when the merchant hasn't chosen a mode,
+  // fall back to dark (the signature look) rather than light.
+  const defaultMode = esc(s?.default_mode) || 'dark';
   return `(function(){try{var sw=${switcher ? 'true' : 'false'},fx=${
     fixedDark ? 'true' : 'false'
-  },dm='${defaultMode}',m=null;try{m=sw?localStorage.getItem('triple-theme-mode'):null;}catch(e){}if(!sw)m=fx?'dark':'light';if(m!=='dark'&&m!=='light'){m=dm==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):(dm||'light');}document.documentElement.classList.toggle('dark',m==='dark');}catch(e){}try{if(localStorage.getItem('promotionBanner')==='hidden')document.documentElement.classList.add('promotion-hidden');}catch(e){}})();`;
+  },dm='${defaultMode}',m=null;try{m=sw?localStorage.getItem('triple-theme-mode'):null;}catch(e){}if(!sw)m=fx?'dark':'light';if(m!=='dark'&&m!=='light'){m=dm==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):(dm||'dark');}document.documentElement.classList.toggle('dark',m==='dark');}catch(e){}try{if(localStorage.getItem('promotionBanner')==='hidden')document.documentElement.classList.add('promotion-hidden');}catch(e){}})();`;
 }
