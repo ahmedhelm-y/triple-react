@@ -143,7 +143,21 @@
             "chapter": {
               "ar": "ليالي الورد",
               "en": "Rose Nights"
-            }
+            },
+            "headline": {
+              "ar": "اترك أثرك أينما ذهبت",
+              "en": "Leave Your Trace Wherever You Go"
+            },
+            "lead": {
+              "ar": "عطور تبقى في الذاكرة حتى بعد أن تغادر الغرفة",
+              "en": "Scents that linger in memory long after you leave the room"
+            },
+            "cta": {
+              "ar": "تسوّق المجموعة",
+              "en": "Shop the collection"
+            },
+            "target": "#",
+            "text_spot": "start"
           }
         ],
         "position": 1,
@@ -499,8 +513,8 @@
       "fields": {
         "item": 723660135,
         "kicker": {
-          "ar": "اختيارنا لك",
-          "en": "Our pick for you"
+          "ar": "النوتات العطرية",
+          "en": "Scent Notes"
         },
         "image_side": "start",
         "spot_color": "#f3efe7",
@@ -509,22 +523,22 @@
           {
             "badge": "sicon-check-circle",
             "point": {
-              "ar": "ثبات يصل إلى 10 ساعات",
-              "en": "Lasts up to 10 hours"
+              "ar": "القمة · برغموت وزهر الليمون",
+              "en": "Top · bergamot & lemon blossom"
             }
           },
           {
             "badge": "sicon-check-circle",
             "point": {
-              "ar": "تغليف هدايا مجاني",
-              "en": "Free gift wrapping"
+              "ar": "القلب · الياسمين والورد الدمشقي",
+              "en": "Heart · jasmine & Damascus rose"
             }
           },
           {
             "badge": "sicon-check-circle",
             "point": {
-              "ar": "أصلي ١٠٠٪",
-              "en": "100% authentic"
+              "ar": "القاعدة · العود والمسك والعنبر",
+              "en": "Base · oud, musk & amber"
             }
           }
         ],
@@ -633,8 +647,8 @@
           "ar": "تسوّق العطور من صورنا",
           "en": "Shop perfumes from our photos"
         },
-        "account_name": "@triple.store",
-        "account_link": "#",
+        "account_name": "@yarabbb",
+        "account_link": "https://instagram.com/yarabbb",
         "posts": [
           {
             "image": "https://cdn.files.salla.network/other/1384584890/489e8ded-0fd0-43bb-a425-b0f5961d1c69-original.webp",
@@ -685,7 +699,7 @@
         },
         "story": {
           "ar": "بدأنا من شغف بالعود والعطور الشرقية، واليوم نقدم لعملائنا تشكيلة مختارة من أجود الزيوت والعطور من حول العالم",
-          "en": "From the Triple team: we pick the finest ingredients and craft scents that stay in memory. Over 10 years of experience, 25k customers and 150 signature perfumes."
+          "en": "We started from a passion for oud and oriental perfumes. Today we offer our customers a curated selection of the finest oils and fragrances from around the world."
         },
         "signature": {
           "ar": "فريق تريبل",
