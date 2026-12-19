@@ -328,20 +328,20 @@
             "bg_color_2": "#8b5e3c",
             "text_theme": "light",
             "eyebrow": {
-              "ar": "زيوت عطرية",
-              "en": "Perfume Oils"
+              "ar": "عطور العمل",
+              "en": "For Daytime"
             },
             "title": {
-              "ar": "طبيعة نقية ومركّزة",
-              "en": "Pure Nature, Highly Concentrated"
+              "ar": "خفّة راقية طوال اليوم",
+              "en": "Light Elegance All Day"
             },
             "subtitle": {
-              "ar": "زيوت مركّزة تدوم طوال اليوم",
-              "en": "Concentrated oils that last all day"
+              "ar": "تركيبات هادئة تناسب نهارك",
+              "en": "Soft, refined compositions"
             },
             "button_label": {
-              "ar": "تسوّق الزيوت",
-              "en": "Shop Oils"
+              "ar": "تسوّقي الآن",
+              "en": "Shop now"
             },
             "target": "#"
           },
@@ -350,20 +350,20 @@
             "bg_color_2": "#4a3528",
             "text_theme": "light",
             "eyebrow": {
-              "ar": "دهن العود",
-              "en": "Oud Oil"
+              "ar": "عطور المناسبات",
+              "en": "For Occasions"
             },
             "title": {
-              "ar": "عطر الشرق قطرة بقطرة",
-              "en": "The Scent of the East, Drop by Drop"
+              "ar": "حضورٌ لا يُنسى",
+              "en": "A Presence to Remember"
             },
             "subtitle": {
-              "ar": "عود معتّق بعناية فائقة",
-              "en": "Carefully aged oud"
+              "ar": "عطور فاخرة للسهرات والمناسبات",
+              "en": "Luxury scents for every event"
             },
             "button_label": {
-              "ar": "اكتشف العود",
-              "en": "Discover Oud"
+              "ar": "تسوّقي الآن",
+              "en": "Shop now"
             },
             "target": "#"
           },
@@ -372,20 +372,20 @@
             "bg_color_2": "#a67c3d",
             "text_theme": "light",
             "eyebrow": {
-              "ar": "عطور فرنسية",
-              "en": "French Perfumes"
+              "ar": "عطور المساء",
+              "en": "For Evening"
             },
             "title": {
-              "ar": "أناقة تفوح في كل لحظة",
-              "en": "Elegance in Every Moment"
+              "ar": "غموضٌ يفوح في الليل",
+              "en": "Mystery in the Night"
             },
             "subtitle": {
-              "ar": "عطور فاخرة للرجال والنساء",
-              "en": "Luxury perfumes for men and women"
+              "ar": "مزيج دافئ من العود والعنبر",
+              "en": "A warm oud & amber blend"
             },
             "button_label": {
-              "ar": "تسوّق العطور",
-              "en": "Shop Perfumes"
+              "ar": "تسوّقي الآن",
+              "en": "Shop now"
             },
             "target": "#"
           }
