@@ -78,6 +78,12 @@ export function buildThemeVarsCss(s: Settings, primary: string): string {
     // its own dark colours.
     `--bg-primary:${val(s, 'store_bg_dark', '#16120f')}`,
     `--bg-secondary:${val(s, 'store_bg_secondary_dark', '#211b16')}`,
+    // Several components (review-wall, help-desk, message-us, journal, banner-mosaic)
+    // read `--store-bg-secondary`, which the light/:root block never defines — so in
+    // dark mode their surface stayed light while the text (--store-text-primary) turned
+    // light, making the content unreadable. Alias it to the mode-aware secondary here so
+    // those surfaces go dark in dark mode; light mode keeps each component's own fallback.
+    `--store-bg-secondary:var(--bg-secondary)`,
     `--store-text-primary:${val(s, 'store_text_color_dark', '#f3ece3')}`,
     `--store-text-secondary:${val(s, 'store_text_color_secondary_dark', '#b8aa98')}`,
     `--main-text-color:var(--store-text-primary)`,

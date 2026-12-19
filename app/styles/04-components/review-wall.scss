@@ -74,7 +74,12 @@
 }
 
 .tr-wall__card {
-  background:var(--store-bg-secondary, #f9fafb);
+  /* Use the mode-aware secondary surface so the card flips with the text colour
+     (--store-text-primary); otherwise the card stayed light in dark mode while the
+     text turned light and the review text was unreadable. The subtle border keeps
+     the card defined against the page in both modes. */
+  background:var(--bg-secondary, #f9fafb);
+  border:1px solid var(--product-border-color, #eee);
   border-radius:1.25rem;
   display:flex;
   flex-direction:column;
