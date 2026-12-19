@@ -708,6 +708,19 @@
   display:block;
 }
 
+/* Centre the glyph in the round overlay action buttons. salla-button wraps the
+   <i> in an inline, baseline-aligned `.s-button-text` span, so the eye/heart icon
+   sat ~5px above the circle's centre. Flex-centre the glyph inside the span. */
+.product-card__buttons>.wishlist .s-button-text,
+.product-card__buttons>.quickview-btn .s-button-text,
+.product-card__actions>.wishlist .s-button-text,
+.product-card__actions>.quickview-btn .s-button-text {
+  align-items:center;
+  display:flex;
+  justify-content:center;
+  line-height:1;
+}
+
 .product-card__buttons>div button {
   align-items:center;
   background:var(--bg-primary);
