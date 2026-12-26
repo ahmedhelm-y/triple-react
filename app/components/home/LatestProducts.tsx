@@ -32,7 +32,7 @@ export const LatestProducts = memo(function LatestProducts(_props: { data: Lates
       </div>
 
       <Suspense fallback={<ProductsListSkeleton />}>
-        <SallaProductsList loader={loader} itemsClassName="s-products-list-vertical-cards">
+        <SallaProductsList mode="once" loader={loader} itemsClassName="s-products-list-vertical-cards">
           {(items: Product[]) => items.map((item) => <ProductCard key={item.id} product={item} />)}
         </SallaProductsList>
       </Suspense>

@@ -104,7 +104,7 @@ export const ProductSpotlight = memo(function ProductSpotlight({ data }: { data:
   return (
     <div className="container block" style={style}>
       <Suspense fallback={<ProductsListSkeleton />}>
-        <SallaProductsList loader={loader} itemsClassName="tr-spotlight__load">
+        <SallaProductsList mode="once" loader={loader} itemsClassName="tr-spotlight__load">
           {(items: Product[]) => {
             const p = items[0];
             if (!p) return null;

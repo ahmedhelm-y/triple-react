@@ -13,7 +13,8 @@ import { asUrl, collectionField, pickLang, resolveOption, type MultiLang } from 
  * chapters bar at the bottom is both the nav and the timer: the active chapter's `--fill`
  * grows 0→1 over `scene_seconds`, then the next scene comes. The timer pauses while the
  * stage is hovered, keyboard-focused, off screen or the tab is hidden, and does not run at
- * all under prefers-reduced-motion. A clip gets its `src` only when its scene is shown.
+ * all under prefers-reduced-motion. The opening clip is in the first HTML; any later clip
+ * gets its `src` only when its scene is shown.
  * The section wrapper classes (`tr-stage tr-stage--{size} …`) are set in router.tsx.
  */
 
@@ -142,7 +143,8 @@ export const HeroStage = memo(function HeroStage({ data }: HeroStageProps) {
       if (video) {
         if (i === index) {
           if (!video.getAttribute('src') && video.dataset.clip) video.src = video.dataset.clip;
-          video.play?.().catch(() => undefined);
+          // play() returns a promise in current browsers but undefined in older ones/jsdom.
+          video.play?.()?.catch(() => undefined);
         } else {
           video.pause?.();
         }
@@ -239,13 +241,18 @@ export const HeroStage = memo(function HeroStage({ data }: HeroStageProps) {
             aria-hidden={on ? undefined : true}
           >
             {scene.clip ? (
+              // The opening clip ships in the first HTML (src + autoplay + preload) so it
+              // starts downloading and playing right away instead of after hydration —
+              // otherwise the poster sits there until the JS runs. Later clips stay lazy.
               <video
                 className="tr-stage__media"
                 data-clip={scene.clip}
+                src={i === 0 ? scene.clip : undefined}
+                autoPlay={i === 0}
                 muted
                 playsInline
                 loop
-                preload="none"
+                preload={i === 0 ? 'auto' : 'none'}
                 poster={scene.picture || undefined}
               />
             ) : (

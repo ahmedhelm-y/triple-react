@@ -101,7 +101,7 @@ export const SpecialProduct = memo(function SpecialProduct({ data }: { data: Spe
 
       <div className="special-product__wrapper anime-item">
         <Suspense fallback={<ProductsListSkeleton />}>
-          <SallaProductsList loader={loader} itemsClassName="special-product__list">
+          <SallaProductsList mode="once" loader={loader} itemsClassName="special-product__list">
             {(items: Product[]) =>
               items
                 .slice(0, 1)

@@ -310,5 +310,34 @@ i.category-tabs__icon {
    column. Set the grid here to match the Twig: 2 on phones, 3 on tablets,
    5 on desktop. */
 .category-tabs__panel .s-products-list-wrapper {
-  @apply grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6;
+  /* 2 / 3 / 6 columns: the default 6 products per tab always fill whole rows. */
+  @apply grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6 lg:gap-6;
+}
+
+/* «عرض الكل» under each tab's products (show_all_button) — opens the full category. */
+.category-tabs__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.category-tabs__more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.9rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-primary);
+    color: var(--color-primary-reverse);
+  }
 }

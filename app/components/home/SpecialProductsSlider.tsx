@@ -225,7 +225,7 @@ export const SpecialProductsSlider = memo(function SpecialProductsSlider({
         <div className="tr-showcase__products anime-item">
           {source === 'sales' ? (
             <Suspense fallback={<ProductsListSkeleton />}>
-              <SallaProductsList loader={loader} itemsClassName={`vertical-products ${sliderClass}`}>
+              <SallaProductsList mode="once" loader={loader} itemsClassName={`vertical-products ${sliderClass}`}>
                 {(items: Product[]) =>
                   items.slice(0, limit).map((item) => <ProductCard key={item.id} product={item} />)
                 }

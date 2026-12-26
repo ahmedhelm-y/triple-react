@@ -18514,7 +18514,7 @@
                     "icon": "sicon-pencil-ruler",
                     "label": "عدد المنتجات",
                     "format": "integer",
-                    "value": 8,
+                    "value": 6,
                     "minimum": 1,
                     "maximum": 30,
                     "required": false,
@@ -18532,6 +18532,18 @@
                     "selected": true,
                     "required": false,
                     "description": null
+                },
+                {
+                    "type": "boolean",
+                    "icon": "sicon-list",
+                    "label": "زر عرض الكل",
+                    "description": "يُظهر زر «عرض الكل» تحت منتجات كل تبويب، ويفتح صفحة التصنيف كاملة.",
+                    "id": "show_all_button",
+                    "format": "switch",
+                    "required": false,
+                    "value": true,
+                    "selected": true,
+                    "key": "17efd8dd-9dac-42d4-903c-5c40c6680abe"
                 }
             ],
             "image": "https://raw.githubusercontent.com/ahmedhelm-y/triple-react/main/twilight-preview-assets/home/category-tabs.jpg"

@@ -1,6 +1,7 @@
-import { Suspense, memo, useCallback, useState } from 'react';
+import { Suspense, memo, useCallback, useState, type ReactNode } from 'react';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import type { HomeComponentConfig } from '@salla.sa/twilight-theme-engine/routes/home';
+import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { product as productApi } from '@salla.sa/twilight-theme-engine/api/product';
 import { SallaProductsList, ProductsListSkeleton } from '@salla.sa/twilight-components-react';
@@ -36,6 +37,21 @@ function categoryId(cat: unknown): number | null {
   return Number.isNaN(n) ? null : n;
 }
 
+/**
+ * In-store link to a tab's category. A relative `url` on the picked value is used as-is;
+ * otherwise the path is built from the id — the storefront resolves `/<slug>/c<id>` by the
+ * id (any slug works), and the engine `Link` adds the store base + locale. An absolute
+ * store URL is not used directly, since `Link` would treat it as an external link.
+ */
+export function categoryPath(id: number | null, label: string, rawUrl: unknown): string {
+  if (typeof rawUrl === 'string' && rawUrl.startsWith('/')) return rawUrl;
+  if (id != null) {
+    const slug = label.trim().replace(/[\s/?#%&]+/g, '-').replace(/^-+|-+$/g, '') || 'category';
+    return `/${slug}/c${id}`;
+  }
+  return '';
+}
+
 interface ResolvedCatTab {
   title: string;
   icon?: string;
@@ -53,6 +69,8 @@ export interface CategoryTabsData {
   tabs?: TabRaw[];
   products_limit?: number;
   sticky_tabs?: boolean;
+  /** «عرض الكل» button under each tab's products, opening the full category. Default on. */
+  show_all_button?: unknown;
   custom_classes?: string;
   position?: number;
   [key: string]: unknown;
@@ -75,7 +93,7 @@ function CatPanel({ catId, limit }: { catId: number; limit: number }) {
   );
   return (
     <Suspense fallback={<ProductsListSkeleton />}>
-      <SallaProductsList loader={loader}>
+      <SallaProductsList mode="once" loader={loader}>
         {(items: Product[]) => items.map((item) => <ProductCard key={item.id} product={item} />)}
       </SallaProductsList>
     </Suspense>
@@ -83,10 +101,11 @@ function CatPanel({ catId, limit }: { catId: number; limit: number }) {
 }
 
 export const CategoryTabs = memo(function CategoryTabs({ data }: { data: CategoryTabsData }) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const lang = i18n.language;
-  const limit = data.products_limit ?? 8;
+  const limit = data.products_limit ?? 6;
   const sticky = data.sticky_tabs ?? true;
+  const showAll = data.show_all_button !== false && data.show_all_button !== 'false';
 
   const [active, setActive] = useState(0);
   const [opened, setOpened] = useState<Set<number>>(() => new Set([0]));
@@ -102,7 +121,7 @@ export const CategoryTabs = memo(function CategoryTabs({ data }: { data: Categor
     const banner = (lang === 'en' && bannerEn ? bannerEn : tabField(item, 'banner')) as
       | string
       | undefined;
-    const url = (catObj?.url as string) || '#';
+    const url = categoryPath(catId, title, catObj?.url);
     return {
       title,
       icon: tabField(item, 'icon') as string | undefined,
@@ -126,15 +145,23 @@ export const CategoryTabs = memo(function CategoryTabs({ data }: { data: Categor
     setOpened((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
   };
 
+  const bannerClass = `category-tabs__banner-link category-tabs__banner-link--${activeTab.bannerTextTheme}`;
+  const bannerLink = (children: ReactNode) =>
+    activeTab.url ? (
+      <Link className={bannerClass} to={activeTab.url}>
+        {children}
+      </Link>
+    ) : (
+      <div className={bannerClass}>{children}</div>
+    );
+
   return (
     <div className="container">
       <div className={`category-tabs${sticky ? ' is-sticky' : ''}`} {...(sticky ? { 'data-sticky': '' } : {})}>
         <div className="category-tabs__area">
           <div className="category-tabs__banner">
-            <a
-              className={`category-tabs__banner-link category-tabs__banner-link--${activeTab.bannerTextTheme}`}
-              href={activeTab.url}
-            >
+            {bannerLink(
+              <>
               {activeTab.banner ? (
                 <img
                   className="category-tabs__banner-img"
@@ -162,7 +189,8 @@ export const CategoryTabs = memo(function CategoryTabs({ data }: { data: Categor
                   ) : null}
                 </div>
               ) : null}
-            </a>
+              </>
+            )}
           </div>
 
           <div className="category-tabs__tabs">
@@ -199,6 +227,14 @@ export const CategoryTabs = memo(function CategoryTabs({ data }: { data: Categor
             <div key={i} className="category-tabs__panel" role="tabpanel" hidden={active !== i}>
               {tab.catId != null && opened.has(i) ? (
                 <CatPanel catId={tab.catId} limit={limit} />
+              ) : null}
+              {showAll && tab.url && opened.has(i) ? (
+                <div className="category-tabs__more">
+                  <Link className="category-tabs__more-btn" to={tab.url}>
+                    <span>{t('blocks.home.display_all', 'عرض الكل')}</span>
+                    <i className="sicon-arrow-left ltr:rotate-180" aria-hidden="true" />
+                  </Link>
+                </div>
               ) : null}
             </div>
           ))}

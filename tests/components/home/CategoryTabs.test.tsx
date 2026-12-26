@@ -20,7 +20,15 @@ vi.mock('../../../app/components/product', () => ({
   ProductCard: ({ product }: { product: { id: number } }) => <div>{product.id}</div>,
 }));
 
-import { CategoryTabs } from '../../../app/components/home/CategoryTabs';
+vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
+  Link: ({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) => (
+    <a href={to} className={className}>
+      {children}
+    </a>
+  ),
+}));
+
+import { CategoryTabs, categoryPath } from '../../../app/components/home/CategoryTabs';
 
 // A tab whose banner carries editable overlay text laid over a clean photo.
 const richTab = {
@@ -98,5 +106,46 @@ describe('CategoryTabs', () => {
     expect(container.querySelector('.category-tabs__banner-link')?.getAttribute('href')).toBe(
       '/perfumes'
     );
+  });
+
+  it('shows «عرض الكل» under the products, linking to the tab category (on by default)', () => {
+    const { container } = render(<CategoryTabs data={{ tabs: [richTab] }} />);
+    const more = container.querySelector('.category-tabs__more-btn');
+    expect(more?.textContent).toBe('عرض الكل');
+    expect(more?.getAttribute('href')).toBe('/perfumes');
+  });
+
+  it('hides «عرض الكل» when the switch is off (boolean or "false")', () => {
+    for (const off of [false, 'false']) {
+      const { container, unmount } = render(
+        <CategoryTabs data={{ tabs: [richTab], show_all_button: off }} />
+      );
+      expect(container.querySelector('.category-tabs__more-btn')).toBeNull();
+      unmount();
+    }
+  });
+
+  it('builds the category link from the id when the picked value has no url', () => {
+    const tab = { ...richTab, title: { ar: 'عطور نسائية', en: "Women's" }, category: 1637543073 };
+    const { container } = render(<CategoryTabs data={{ tabs: [tab] }} />);
+    expect(container.querySelector('.category-tabs__banner-link')?.getAttribute('href')).toBe(
+      '/عطور-نسائية/c1637543073'
+    );
+    expect(container.querySelector('.category-tabs__more-btn')?.getAttribute('href')).toBe(
+      '/عطور-نسائية/c1637543073'
+    );
+  });
+});
+
+describe('categoryPath', () => {
+  it('keeps a relative url as-is', () => {
+    expect(categoryPath(5, 'x', '/perfumes')).toBe('/perfumes');
+  });
+  it('does not pass an absolute store url through (Link would treat it as external)', () => {
+    expect(categoryPath(7, 'عود', 'https://store.example/oud/c7')).toBe('/عود/c7');
+  });
+  it('falls back to a neutral slug, and to no link without an id', () => {
+    expect(categoryPath(9, '  ', undefined)).toBe('/category/c9');
+    expect(categoryPath(null, 'x', undefined)).toBe('');
   });
 });

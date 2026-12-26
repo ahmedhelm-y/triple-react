@@ -198,7 +198,7 @@ export const CustomProducts = memo(function CustomProducts({ data }: { data: Cus
       ) : null}
       {!allBelow ? viewAll : null}
       <Suspense fallback={<ProductsListSkeleton />}>
-        <SallaProductsList loader={loader} itemsClassName="vertical-products">
+        <SallaProductsList mode="once" loader={loader} itemsClassName="vertical-products">
           {(items: Product[]) =>
             items.slice(0, limit).map((item) => <ProductCard key={item.id} product={item} />)
           }

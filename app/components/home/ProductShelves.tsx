@@ -105,7 +105,7 @@ function ShelfPanel({ shelf, sliderClass, autoPlay, sliderId, moreText }: {
     <>
       {shelf.list ? (
         <Suspense fallback={<ProductsListSkeleton />}>
-          <SallaProductsList loader={loader} itemsClassName={sliderClass}>
+          <SallaProductsList mode="once" loader={loader} itemsClassName={sliderClass}>
             {(items: Product[]) => items.slice(0, shelf.amount).map((item) => <ProductCard key={item.id} product={item} />)}
           </SallaProductsList>
         </Suspense>

@@ -101,7 +101,15 @@
         "title": "استبدال واسترجاع",
         "description": "خلال 14 يوم من الاستلام"
       }
-    ]
+    ],
+    "enable_loading": true,
+    "loading_pages": "all",
+    "enable_loading_logo": false,
+    "enable_loading_animation": true,
+    "enable_loading_color": true,
+    "loading_bg_color": "#faf7f2",
+    "loading_logo_height": 64,
+    "loading_skip_btn": false
   },
   "layout": [
     {
@@ -116,8 +124,8 @@
         "scenes": [
           {
             "media_kind": "clip",
-            "clip": "https://github.com/ahmedhelm-y/Video/raw/refs/heads/main/Perfume%20Commercial%20%EF%BD%9C%203D%20Animation%20%EF%BD%9C%20Soul%20of%20Amir%EF%BC%9A%20A%20Journey%20of%20Luxury%20and%20Elegance%20%5BEfg6Nd_bk6M%5D.mp4",
-            "picture": "https://cdn.files.salla.network/homepage/1384584890/d754d607-9198-4533-b882-ab16cbdc47ea-original.webp",
+            "clip": "https://cdn.jsdelivr.net/gh/ahmedhelm-y/Video@main/Perfume%20Commercial%20%EF%BD%9C%203D%20Animation%20%EF%BD%9C%20Soul%20of%20Amir%EF%BC%9A%20A%20Journey%20of%20Luxury%20and%20Elegance%20%5BEfg6Nd_bk6M%5D.mp4",
+            "picture": "",
             "chapter": {
               "ar": "روح أمير",
               "en": "Soul of Amir"
@@ -134,29 +142,7 @@
               "ar": "اكتشف العطر",
               "en": "Discover the scent"
             },
-            "target": "#",
-            "text_spot": "start"
-          },
-          {
-            "media_kind": "picture",
-            "picture": "https://images.unsplash.com/photo-1561424412-e3409c125f26?w=1600&q=80&auto=format",
-            "chapter": {
-              "ar": "ليالي الورد",
-              "en": "Rose Nights"
-            },
-            "headline": {
-              "ar": "اترك أثرك أينما ذهبت",
-              "en": "Leave Your Trace Wherever You Go"
-            },
-            "lead": {
-              "ar": "عطور تبقى في الذاكرة حتى بعد أن تغادر الغرفة",
-              "en": "Scents that linger in memory long after you leave the room"
-            },
-            "cta": {
-              "ar": "تسوّق المجموعة",
-              "en": "Shop the collection"
-            },
-            "target": "#",
+            "target": "/دهن-العود-والبخور/c223095459",
             "text_spot": "start"
           }
         ],
@@ -236,10 +222,10 @@
               "ar": "عطور زهرية ناعمة",
               "en": "Soft floral scents"
             },
-            "target": "#"
+            "target": "/عطور-نسائية/c1637543073"
           },
           {
-            "photo": "https://images.unsplash.com/photo-1598634222670-87c5f558119c?w=1600&q=80&auto=format",
+            "photo": "https://images.unsplash.com/photo-1730266747522-b71d0f59282d?w=1600&q=80&auto=format",
             "label": {
               "ar": "عطور رجالية",
               "en": "Men's Perfumes"
@@ -248,7 +234,7 @@
               "ar": "عطور خشبية جريئة",
               "en": "Bold woody scents"
             },
-            "target": "#"
+            "target": "/عطور-رجالية/c862391202"
           },
           {
             "photo": "https://images.unsplash.com/photo-1684039568465-24c31d0cc80f?w=1600&q=80&auto=format",
@@ -260,7 +246,7 @@
               "ar": "عود طبيعي فاخر",
               "en": "Pure natural oud"
             },
-            "target": "#"
+            "target": "/دهن-العود-والبخور/c223095459"
           },
           {
             "photo": "https://images.unsplash.com/photo-1509024102370-fd7802f4a7a7?w=1600&q=80&auto=format",
@@ -272,7 +258,7 @@
               "ar": "تغليفٌ فاخر",
               "en": "Luxury wrapping"
             },
-            "target": "#"
+            "target": "/الهدايا/c1596541356"
           }
         ],
         "position": 3,
@@ -385,7 +371,8 @@
               "ar": "تسوّقي الآن",
               "en": "Shop now"
             },
-            "target": "#"
+            "target": "/عطور-نسائية/c1637543073",
+            "picture": "https://images.unsplash.com/photo-1527683761419-a124d1a58361?w=1600&q=80&auto=format"
           },
           {
             "bg_color": "#2a1d16",
@@ -407,7 +394,8 @@
               "ar": "تسوّقي الآن",
               "en": "Shop now"
             },
-            "target": "#"
+            "target": "/الهدايا/c1596541356",
+            "picture": "https://images.unsplash.com/photo-1513885045260-6b3086b24c17?w=1600&q=80&auto=format"
           },
           {
             "bg_color": "#7a5a2e",
@@ -429,7 +417,8 @@
               "ar": "تسوّقي الآن",
               "en": "Shop now"
             },
-            "target": "#"
+            "target": "/دهن-العود-والبخور/c223095459",
+            "picture": "https://images.unsplash.com/photo-1586875401592-64f1d5cb43e4?w=1600&q=80&auto=format"
           }
         ],
         "position": 5,
@@ -532,7 +521,8 @@
         "channel_visibility": {
           "desktop": true,
           "mobile": true
-        }
+        },
+        "show_all_button": true
       }
     },
     {
@@ -685,8 +675,8 @@
           "ar": "تسوّق العطور من صورنا",
           "en": "Shop perfumes from our photos"
         },
-        "account_name": "@yarabbb",
-        "account_link": "https://instagram.com/yarabbb",
+        "account_name": "@sallaapp",
+        "account_link": "https://www.instagram.com/sallaapp",
         "posts": [
           {
             "image": "https://cdn.files.salla.network/other/1384584890/489e8ded-0fd0-43bb-a425-b0f5961d1c69-original.webp",

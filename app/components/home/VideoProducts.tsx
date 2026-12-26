@@ -190,7 +190,7 @@ export const VideoProducts = memo(function VideoProducts({ data }: { data: Video
           </Suspense>
         ) : (
           <Suspense fallback={<ProductsListSkeleton />}>
-            <SallaProductsList loader={loader} itemsClassName={listClass}>
+            <SallaProductsList mode="once" loader={loader} itemsClassName={listClass}>
               {(items: Product[]) => items.map((item) => <ProductCard key={item.id} product={item} />)}
             </SallaProductsList>
           </Suspense>

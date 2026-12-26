@@ -140,7 +140,7 @@ export const CampaignProducts = memo(function CampaignProducts({ data }: { data:
           {ready && (
             <div className="tr-campaign__products">
               <Suspense fallback={<ProductsListSkeleton />}>
-                <SallaProductsList loader={loader} itemsClassName="tr-campaign__list">
+                <SallaProductsList mode="once" loader={loader} itemsClassName="tr-campaign__list">
                   {(items: Product[]) => items.slice(0, amount).map((item) => <ProductCard key={item.id} product={item} />)}
                 </SallaProductsList>
               </Suspense>

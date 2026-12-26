@@ -140,7 +140,7 @@ function TabPanel({ tab, sliderClass, autoPlay, sliderId }: {
     <div className="container">
       {tab.mode === 'list' ? (
         <Suspense fallback={<ProductsListSkeleton />}>
-          <SallaProductsList loader={loader} itemsClassName={sliderClass}>
+          <SallaProductsList mode="once" loader={loader} itemsClassName={sliderClass}>
             {(items: Product[]) =>
               items.slice(0, tab.limit).map((item) => <ProductCard key={item.id} product={item} />)
             }

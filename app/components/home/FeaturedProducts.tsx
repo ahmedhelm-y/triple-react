@@ -168,7 +168,7 @@ function TabProductGrid({
 
   return (
     <Suspense fallback={<ProductsListSkeleton />}>
-      <SallaProductsList loader={loader} itemsClassName={`s-products-list-${layout}-cards`}>
+      <SallaProductsList mode="once" loader={loader} itemsClassName={`s-products-list-${layout}-cards`}>
         {(items: Product[]) =>
           items
             .slice(0, limit)
@@ -189,7 +189,7 @@ function SpecialProduct({ value }: { value: FeaturedProductsData['main_product']
 
   return (
     <Suspense fallback={<ProductsListSkeleton />}>
-      <SallaProductsList loader={loader} itemsClassName="featured-products__special-list">
+      <SallaProductsList mode="once" loader={loader} itemsClassName="featured-products__special-list">
         {(items: Product[]) =>
           items
             .slice(0, 1)
@@ -377,7 +377,7 @@ function ColumnFromSource({
 
   return (
     <Suspense fallback={<ProductsListSkeleton />}>
-      <SallaProductsList
+      <SallaProductsList mode="once"
         loader={loader}
         itemsClassName="s-products-list-horizontal-cards featured-products__column-grid"
       >

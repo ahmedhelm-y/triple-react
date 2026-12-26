@@ -12,6 +12,9 @@ import { HOME_ROUTE_ID } from '../../lib/routeIds';
  * gate where it shows; the bounce keyframe + skip button live in `triple-extras.scss`.
  */
 
+/** Shortest time the splash stays on screen, counted from the start of the page load. */
+const MIN_VISIBLE_MS = 1400;
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export function LoadingOverlay() {
   const { theme, store } = useTwilight();
@@ -32,10 +35,19 @@ export function LoadingOverlay() {
 
   useEffect(() => {
     if (!enabled) return;
-    // Equivalent to the Twig DOMContentLoaded handler: fade out, then unmount.
-    setFading(true);
-    const timer = window.setTimeout(() => setGone(true), 500);
-    return () => window.clearTimeout(timer);
+    // Like the Twig DOMContentLoaded handler: fade out once the page is interactive, then
+    // unmount — but keep the splash up at least MIN_VISIBLE_MS from the start of the page
+    // load so the (animated) logo is actually seen on a fast connection.
+    const wait = Math.max(0, MIN_VISIBLE_MS - performance.now());
+    let removeTimer: number | undefined;
+    const fadeTimer = window.setTimeout(() => {
+      setFading(true);
+      removeTimer = window.setTimeout(() => setGone(true), 500);
+    }, wait);
+    return () => {
+      window.clearTimeout(fadeTimer);
+      if (removeTimer !== undefined) window.clearTimeout(removeTimer);
+    };
   }, [enabled]);
 
   if (!enabled || gone) return null;
