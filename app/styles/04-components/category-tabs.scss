@@ -177,7 +177,9 @@
   padding: 10px 6px;
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 12px;
-  background: transparent;
+  /* A dark glass tint (not transparent) so the white labels stay readable over
+     light banner photos too; the active tab is the darker one. */
+  background: rgba(20, 20, 20, 0.32);
   backdrop-filter: blur(8px);
   transition: all 0.3s ease;
   cursor: pointer;
