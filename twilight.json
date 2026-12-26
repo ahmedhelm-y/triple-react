@@ -23058,6 +23058,18 @@
                     "key": "ec510dea-472e-4606-bcdb-c1fa41b55d74"
                 },
                 {
+                    "type": "boolean",
+                    "icon": "sicon-layout-grid",
+                    "label": "توسيط العناصر",
+                    "description": "يوسّط العناصر في منتصف الصف إذا كان عددها أقل من العدد في الصف (مثلاً 4 عناصر والصف يتسع لـ 5)، بدلاً من أن تبدأ من طرف الصفحة.",
+                    "id": "center_items",
+                    "format": "switch",
+                    "required": false,
+                    "value": true,
+                    "selected": true,
+                    "key": "1e3641d6-e3b7-489c-b377-c4af3dc2bb0a"
+                },
+                {
                     "id": "frame_tint",
                     "type": "string",
                     "icon": "sicon-format-fill",

@@ -26,6 +26,8 @@ export interface CategoryArchesProps {
     per_row?: unknown;
     frame_tint?: string;
     phone_flow?: unknown;
+    /** Center a short/last row (e.g. 4 items with 5 per row) instead of hugging the start edge. Default on. */
+    center_items?: unknown;
     position?: number;
     [key: string]: unknown;
   };
@@ -67,11 +69,16 @@ export const CategoryArches = memo(function CategoryArches({ data }: CategoryArc
   const flow = resolveOption<Flow>(data.phone_flow, ['swipe', 'grid'], 'swipe');
   const perRow = resolveOption(data.per_row, ['4', '5', '6'] as const, '5');
   const listStyle = { '--arch-cols': perRow, '--arch-tint': data.frame_tint || '#f3efe7' } as CSSProperties;
+  // Switch field: on unless explicitly turned off (unset = on, like `sticky_tabs` in CategoryTabs).
+  const centered = data.center_items !== false && data.center_items !== 'false';
 
   return (
     <div className="container">
       {heading && <h2 className="tr-arches__heading">{heading}</h2>}
-      <ul className={`tr-arches tr-arches--${shape} tr-arches--${flow}`} style={listStyle}>
+      <ul
+        className={`tr-arches tr-arches--${shape} tr-arches--${flow}${centered ? ' tr-arches--center' : ''}`}
+        style={listStyle}
+      >
         {arches.map((arch, i) => {
           const inner = (
             <>

@@ -222,6 +222,7 @@
         },
         "frame_shape": "arch",
         "per_row": "5",
+        "center_items": true,
         "frame_tint": "#f3efe7",
         "phone_flow": "swipe",
         "arches": [

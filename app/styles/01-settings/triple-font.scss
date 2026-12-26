@@ -13,6 +13,21 @@
   font-display: swap;
 }
 
+/* triple.woff2 maps the ASCII percent sign (U+0025) to an EMPTY glyph, and the
+   face above claims every code point, so the browser never falls back:
+   "خصم 50%" rendered as "خصم 50" (flagged by Salla's review as an ambiguous
+   discount). Same family and descriptors + a later declaration = this face wins
+   for U+0025 only and draws "%" with a system font; every other glyph stays on
+   triple.woff2. The Arabic percent sign (U+066A) exists in the font. */
+@font-face {
+  font-family: 'تريبل';
+  src: local('Segoe UI'), local('SegoeUI'), local('Arial'), local('ArialMT'),
+    local('Helvetica Neue'), local('Helvetica'), local('Roboto'), local('Noto Sans');
+  font-weight: 100 900;
+  font-style: normal;
+  unicode-range: U+0025;
+}
+
 :root {
   --font-main: 'تريبل';
 }
