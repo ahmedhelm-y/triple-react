@@ -112,10 +112,14 @@ export const BannerMosaic = memo(function BannerMosaic({ data }: BannerMosaicPro
                   : tile.bgColor,
               }
             : undefined;
+          // With a button, only the button is the link; without one the whole tile is
+          // (an image-only / caption banner would otherwise not be clickable at all).
+          const buttonLink = !!(tile.target && tile.buttonLabel);
           const className =
             `tr-mosaic__tile tr-mosaic__tile--${tile.textTheme}` +
             (rich ? ' tr-mosaic__tile--rich' : '') +
-            (tile.picture ? '' : ' tr-mosaic__tile--plain');
+            (tile.picture ? '' : ' tr-mosaic__tile--plain') +
+            (tile.target ? ' tr-mosaic__tile--linked' : '');
           const inner = (
             <>
               {tile.picture ? (
@@ -134,7 +138,14 @@ export const BannerMosaic = memo(function BannerMosaic({ data }: BannerMosaicPro
                   {tile.eyebrow && <span className="tr-mosaic__eyebrow">{tile.eyebrow}</span>}
                   {tile.title && <span className="tr-mosaic__title">{tile.title}</span>}
                   {tile.subtitle && <span className="tr-mosaic__subtitle">{tile.subtitle}</span>}
-                  {tile.buttonLabel && <span className="tr-mosaic__btn">{tile.buttonLabel}</span>}
+                  {tile.buttonLabel &&
+                    (buttonLink ? (
+                      <Link className="tr-mosaic__btn" to={tile.target}>
+                        {tile.buttonLabel}
+                      </Link>
+                    ) : (
+                      <span className="tr-mosaic__btn">{tile.buttonLabel}</span>
+                    ))}
                 </span>
               ) : tile.caption ? (
                 <span className="tr-mosaic__caption">
@@ -144,7 +155,7 @@ export const BannerMosaic = memo(function BannerMosaic({ data }: BannerMosaicPro
               ) : null}
             </>
           );
-          return tile.target ? (
+          return tile.target && !buttonLink ? (
             <Link key={i} className={className} to={tile.target}>
               {inner}
             </Link>

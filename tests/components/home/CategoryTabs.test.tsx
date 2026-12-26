@@ -101,11 +101,17 @@ describe('CategoryTabs', () => {
     expect(container.querySelector('.category-tabs__banner-overlay')).toBeNull();
   });
 
-  it('links the banner to the active category url', () => {
+  it('puts the link on the banner button, not on the whole banner, when there is a button', () => {
     const { container } = render(<CategoryTabs data={{ tabs: [richTab] }} />);
-    expect(container.querySelector('.category-tabs__banner-link')?.getAttribute('href')).toBe(
+    expect(container.querySelector('a.category-tabs__banner-btn')?.getAttribute('href')).toBe(
       '/perfumes'
     );
+    expect(container.querySelector('.category-tabs__banner-link')?.tagName).toBe('DIV');
+  });
+
+  it('keeps an image-only banner (no button) clickable as a whole', () => {
+    const { container } = render(<CategoryTabs data={{ tabs: [legacyTab] }} />);
+    expect(container.querySelector('a.category-tabs__banner-link')?.getAttribute('href')).toBe('/oud');
   });
 
   it('shows «عرض الكل» under the products, linking to the tab category (on by default)', () => {
@@ -128,7 +134,7 @@ describe('CategoryTabs', () => {
   it('builds the category link from the id when the picked value has no url', () => {
     const tab = { ...richTab, title: { ar: 'عطور نسائية', en: "Women's" }, category: 1637543073 };
     const { container } = render(<CategoryTabs data={{ tabs: [tab] }} />);
-    expect(container.querySelector('.category-tabs__banner-link')?.getAttribute('href')).toBe(
+    expect(container.querySelector('a.category-tabs__banner-btn')?.getAttribute('href')).toBe(
       '/عطور-نسائية/c1637543073'
     );
     expect(container.querySelector('.category-tabs__more-btn')?.getAttribute('href')).toBe(

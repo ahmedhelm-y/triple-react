@@ -33,7 +33,8 @@
   width:100%;
 }
 
-a.tr-mosaic__tile:hover .tr-mosaic__img {
+/* --linked: the tile or its button links somewhere (the button alone when it has one). */
+.tr-mosaic__tile--linked:hover .tr-mosaic__img {
   transform:scale(1.04);
 }
 
@@ -266,6 +267,8 @@ a.tr-mosaic__tile:hover .tr-mosaic__img {
   color:#fff;
 }
 
-a.tr-mosaic__tile:hover .tr-mosaic__btn {
+a.tr-mosaic__tile:hover .tr-mosaic__btn,
+a.tr-mosaic__btn:hover,
+a.tr-mosaic__btn:focus-visible {
   filter:brightness(1.06);
 }

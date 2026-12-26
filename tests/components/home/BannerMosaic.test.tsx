@@ -123,8 +123,25 @@ describe('BannerMosaic', () => {
     );
   });
 
-  it('links the tile to its target', () => {
+  it('puts the link on the button, not on the whole tile, when the tile has a button', () => {
     const { container } = render(<BannerMosaic data={{ tiles: [colorTile] }} />);
-    expect(container.querySelector('a.tr-mosaic__tile')?.getAttribute('href')).toBe('/perfumes');
+    expect(container.querySelector('a.tr-mosaic__btn')?.getAttribute('href')).toBe('/perfumes');
+    expect(container.querySelector('a.tr-mosaic__tile')).toBeNull();
+    expect(container.querySelector('.tr-mosaic__tile')?.className).toContain('tr-mosaic__tile--linked');
+  });
+
+  it('links the whole tile when it has no button (image/caption banners)', () => {
+    const { container } = render(<BannerMosaic data={{ tiles: [imageRichTile, legacyTile] }} />);
+    const links = [...container.querySelectorAll('a.tr-mosaic__tile')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['/oud', '/offers']);
+    expect(container.querySelector('a.tr-mosaic__btn')).toBeNull();
+  });
+
+  it('renders the button as plain text when the tile has no target', () => {
+    const { container } = render(
+      <BannerMosaic data={{ tiles: [{ ...colorTile, target: '' }] }} />
+    );
+    expect(container.querySelector('a')).toBeNull();
+    expect(container.querySelector('span.tr-mosaic__btn')?.textContent).toBe('تسوّقي الآن');
   });
 });

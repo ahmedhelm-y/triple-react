@@ -64,7 +64,7 @@
   padding: clamp(1.5rem, 4vw, 3rem);
   padding-bottom: clamp(5rem, 12vw, 8rem);
   text-align: start;
-  pointer-events: none; /* the whole banner is the link; let clicks pass through */
+  pointer-events: none; /* clicks pass through to the banner link (image-only tabs) */
 }
 
 .category-tabs__banner-link--light {
@@ -120,6 +120,7 @@
 }
 
 .category-tabs__banner-btn {
+  pointer-events: auto; /* with a button, the button itself is the link */
   display: inline-block;
   margin-top: 0.5rem;
   padding: 0.6rem 1.4rem;

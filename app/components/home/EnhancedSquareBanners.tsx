@@ -46,10 +46,9 @@ function MosaicBanner({
   index: number;
   ctaLabel: string;
 }) {
+  // The link sits on the "discover now" button, not on the whole picture.
   return (
-    <Link
-      to={banner.url || '#'}
-      aria-label={banner.title ? banner.title : `square-banner-${index}`}
+    <div
       className="enhanced-square-banner bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: `url(${banner.image})` }}
     >
@@ -58,9 +57,17 @@ function MosaicBanner({
         {banner.description && (
           <p className="enhanced-square-banner__description">{banner.description}</p>
         )}
-        {banner.url && <span className="enhanced-square-banner__cta">{ctaLabel}</span>}
+        {banner.url && (
+          <Link
+            to={banner.url}
+            className="enhanced-square-banner__cta"
+            aria-label={banner.title ? `${ctaLabel}: ${banner.title}` : `${ctaLabel} ${index + 1}`}
+          >
+            {ctaLabel}
+          </Link>
+        )}
       </span>
-    </Link>
+    </div>
   );
 }
 

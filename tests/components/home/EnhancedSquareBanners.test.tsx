@@ -107,6 +107,15 @@ describe('EnhancedSquareBanners', () => {
       );
     });
 
+    it('puts the link on the CTA button, not on the whole picture', () => {
+      const { container } = render(<EnhancedSquareBanners data={{ banners: fiveBanners }} />);
+      const first = container.querySelector('.enhanced-square-banner');
+      expect(first?.tagName).toBe('DIV');
+      expect(first?.querySelector('a.enhanced-square-banner__cta')?.getAttribute('href')).toBe(
+        fiveBanners[0].url
+      );
+    });
+
     it('omits the CTA when a banner has no url', () => {
       const noUrl = [...fiveBanners.slice(0, 4), { ...fiveBanners[4], url: undefined }];
       const { container } = render(<EnhancedSquareBanners data={{ banners: noUrl }} />);

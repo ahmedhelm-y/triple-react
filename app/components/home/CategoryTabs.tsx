@@ -146,8 +146,11 @@ export const CategoryTabs = memo(function CategoryTabs({ data }: { data: Categor
   };
 
   const bannerClass = `category-tabs__banner-link category-tabs__banner-link--${activeTab.bannerTextTheme}`;
+  // With a banner button, only the button is the link; an image-only banner stays fully
+  // clickable (it has nothing else to click).
+  const buttonLink = !!(activeTab.url && activeTab.bannerButton);
   const bannerLink = (children: ReactNode) =>
-    activeTab.url ? (
+    activeTab.url && !buttonLink ? (
       <Link className={bannerClass} to={activeTab.url}>
         {children}
       </Link>
@@ -185,7 +188,13 @@ export const CategoryTabs = memo(function CategoryTabs({ data }: { data: Categor
                     <span className="category-tabs__banner-subtitle">{activeTab.bannerSubtitle}</span>
                   ) : null}
                   {activeTab.bannerButton ? (
-                    <span className="category-tabs__banner-btn">{activeTab.bannerButton}</span>
+                    buttonLink ? (
+                      <Link className="category-tabs__banner-btn" to={activeTab.url}>
+                        {activeTab.bannerButton}
+                      </Link>
+                    ) : (
+                      <span className="category-tabs__banner-btn">{activeTab.bannerButton}</span>
+                    )
                   ) : null}
                 </div>
               ) : null}
