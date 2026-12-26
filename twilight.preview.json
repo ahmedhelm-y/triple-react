@@ -80,10 +80,10 @@
     "show_multipleOption": true,
     "show_sidebar": true,
     "sidebar_products": [
-      1456761697,
-      84888672,
-      723660135,
-      1497697894
+      760362503,
+      252188668,
+      73039739,
+      880193140
     ],
     "sidebar_prolicy": [
       {
@@ -139,7 +139,7 @@
           },
           {
             "media_kind": "picture",
-            "picture": "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1600&q=80&auto=format",
+            "picture": "https://images.unsplash.com/photo-1561424412-e3409c125f26?w=1600&q=80&auto=format",
             "chapter": {
               "ar": "ليالي الورد",
               "en": "Rose Nights"
@@ -227,7 +227,7 @@
         "phone_flow": "swipe",
         "arches": [
           {
-            "photo": "https://images.unsplash.com/photo-1763986665850-6e66549aa8e0?w=1600&q=80&auto=format",
+            "photo": "https://images.unsplash.com/photo-1511201173873-c327e63eb6c4?w=1600&q=80&auto=format",
             "label": {
               "ar": "عطور نسائية",
               "en": "Women's Perfumes"
@@ -239,7 +239,7 @@
             "target": "#"
           },
           {
-            "photo": "https://images.unsplash.com/photo-1458538977777-0549b2370168?w=1600&q=80&auto=format",
+            "photo": "https://images.unsplash.com/photo-1598634222670-87c5f558119c?w=1600&q=80&auto=format",
             "label": {
               "ar": "عطور رجالية",
               "en": "Men's Perfumes"
@@ -263,7 +263,7 @@
             "target": "#"
           },
           {
-            "photo": "https://images.unsplash.com/photo-1784924247174-e8e52265a013?w=1600&q=80&auto=format",
+            "photo": "https://images.unsplash.com/photo-1509024102370-fd7802f4a7a7?w=1600&q=80&auto=format",
             "label": {
               "ar": "هدايا",
               "en": "Gifts"
@@ -302,24 +302,51 @@
               "ar": "وصل حديثًا",
               "en": "New Arrivals"
             },
-            "feed": "latest",
-            "amount": "8"
+            "feed": "handpicked",
+            "handpicked": [
+              27534987,
+              105674712,
+              1424630384,
+              1154586774,
+              189047381,
+              82426049,
+              609043619,
+              1444884832
+            ]
           },
           {
             "label": {
               "ar": "الأكثر مبيعًا",
               "en": "Best Sellers"
             },
-            "feed": "sales",
-            "amount": "8"
+            "feed": "handpicked",
+            "handpicked": [
+              540443755,
+              9350392,
+              1961053685,
+              1453270353,
+              1666324544,
+              513947455,
+              1124649209,
+              703667113
+            ]
           },
           {
             "label": {
               "ar": "عروض خاصة",
               "en": "Special Offers"
             },
-            "feed": "offers",
-            "amount": "8"
+            "feed": "handpicked",
+            "handpicked": [
+              1926278361,
+              846859608,
+              751178816,
+              1058341200,
+              63546123,
+              1864329555,
+              45774428,
+              1064461096
+            ]
           }
         ],
         "position": 4,
@@ -421,35 +448,35 @@
         "tabs": [
           {
             "title": {
-              "ar": "العطور",
-              "en": "Perfumes"
+              "ar": "عطور نسائية",
+              "en": "Women's Perfumes"
             },
-            "icon": "https://images.unsplash.com/photo-1758225502621-9102d2856dc8?w=1600&q=80&auto=format",
+            "icon": "https://images.unsplash.com/photo-1615108395437-df128ad79e80?w=1600&q=80&auto=format",
             "category": 1637543073,
-            "banner": "https://images.unsplash.com/photo-1758225502621-9102d2856dc8?w=1600&q=80&auto=format",
-            "banner_en": "https://images.unsplash.com/photo-1758225502621-9102d2856dc8?w=1600&q=80&auto=format",
+            "banner": "https://images.unsplash.com/photo-1615108395437-df128ad79e80?w=1600&q=80&auto=format",
+            "banner_en": "https://images.unsplash.com/photo-1615108395437-df128ad79e80?w=1600&q=80&auto=format",
             "banner_eyebrow": {
-              "ar": "تشكيلة العطور",
-              "en": "Perfume Collection"
+              "ar": "للمرأة",
+              "en": "For Her"
             },
             "banner_title": {
-              "ar": "أناقة تفوح في كل لحظة",
-              "en": "Elegance in Every Moment"
+              "ar": "أنوثة تفوح في كل لحظة",
+              "en": "Femininity in Every Moment"
             },
             "banner_subtitle": {
-              "ar": "عطور فاخرة للرجال والنساء",
-              "en": "Luxury fragrances for men and women"
+              "ar": "عطور زهرية ناعمة تدوم طوال اليوم",
+              "en": "Soft floral scents that last all day"
             },
             "banner_button": {
-              "ar": "تسوّق العطور",
-              "en": "Shop Perfumes"
+              "ar": "تسوّقي العطور النسائية",
+              "en": "Shop Women's Perfumes"
             },
-            "banner_text_theme": "light"
+            "banner_text_theme": "dark"
           },
           {
             "title": {
-              "ar": "العود",
-              "en": "Oud"
+              "ar": "دهن العود والبخور",
+              "en": "Oud & Incense"
             },
             "icon": "https://images.unsplash.com/photo-1790864238245-757867ad1f05?w=1600&q=80&auto=format",
             "category": 223095459,
@@ -475,28 +502,28 @@
           },
           {
             "title": {
-              "ar": "الزيوت العطرية",
-              "en": "Perfume Oils"
+              "ar": "عطور رجالية",
+              "en": "Men's Perfumes"
             },
-            "icon": "https://images.unsplash.com/photo-1595425959632-34f2822322ce?w=1600&q=80&auto=format",
+            "icon": "https://images.unsplash.com/photo-1794076324891-060cdc7264c0?w=1600&q=80&auto=format",
             "category": 862391202,
-            "banner": "https://images.unsplash.com/photo-1595425959632-34f2822322ce?w=1600&q=80&auto=format",
-            "banner_en": "https://images.unsplash.com/photo-1595425959632-34f2822322ce?w=1600&q=80&auto=format",
+            "banner": "https://images.unsplash.com/photo-1794076324891-060cdc7264c0?w=1600&q=80&auto=format",
+            "banner_en": "https://images.unsplash.com/photo-1794076324891-060cdc7264c0?w=1600&q=80&auto=format",
             "banner_eyebrow": {
-              "ar": "زيوت مركّزة",
-              "en": "Concentrated Oils"
+              "ar": "للرجل",
+              "en": "For Him"
             },
             "banner_title": {
-              "ar": "طبيعة نقية ومركّزة",
-              "en": "Pure, Concentrated Nature"
+              "ar": "حضورٌ يليق بك",
+              "en": "A Presence That Suits You"
             },
             "banner_subtitle": {
-              "ar": "زيوت عطرية تدوم طوال اليوم",
-              "en": "Perfume oils that last all day"
+              "ar": "عطور خشبية وشرقية بثبات عالٍ",
+              "en": "Woody and oriental scents that last"
             },
             "banner_button": {
-              "ar": "تسوّق الزيوت",
-              "en": "Shop Oils"
+              "ar": "تسوّق العطور الرجالية",
+              "en": "Shop Men's Perfumes"
             },
             "banner_text_theme": "light"
           }
@@ -512,34 +539,34 @@
       "id": "b-07-spotlight",
       "path": "product-spotlight",
       "fields": {
-        "item": 723660135,
+        "item": 287868655,
         "kicker": {
           "ar": "النوتات العطرية",
           "en": "Scent Notes"
         },
         "image_side": "start",
         "spot_color": "#f3efe7",
-        "ends_at": "11-30-2026,12:00:00 pm",
+        "ends_at": "03-31-2027,11:59:00 pm",
         "highlights": [
           {
             "badge": "sicon-check-circle",
             "point": {
-              "ar": "القمة · برغموت وزهر الليمون",
-              "en": "Top · bergamot & lemon blossom"
+              "ar": "القمة · زعفران وبرغموت",
+              "en": "Top · saffron & bergamot"
             }
           },
           {
             "badge": "sicon-check-circle",
             "point": {
-              "ar": "القلب · الياسمين والورد الدمشقي",
-              "en": "Heart · jasmine & Damascus rose"
+              "ar": "القلب · ورد وعود",
+              "en": "Heart · rose & oud"
             }
           },
           {
             "badge": "sicon-check-circle",
             "point": {
-              "ar": "القاعدة · العود والمسك والعنبر",
-              "en": "Base · oud, musk & amber"
+              "ar": "القاعدة · عنبر ومسك",
+              "en": "Base · amber & musk"
             }
           }
         ],
@@ -564,7 +591,17 @@
           "en": "Our customers' most requested perfumes this week."
         },
         "products": {
-          "source": "latest"
+          "source": "selected",
+          "source_value": [
+            2059539642,
+            1988366912,
+            357481002,
+            1975280936,
+            201604588,
+            1288783500,
+            472577500,
+            197432710
+          ]
         },
         "position": 11,
         "channel_visibility": {
@@ -589,7 +626,7 @@
           "ar": "أجب عن سؤالين بسيطين ونرشّح لك العطور الأنسب لذوقك.",
           "en": "Answer two simple questions and we'll recommend the perfumes that suit your taste."
         },
-        "image": "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1600&q=80&auto=format",
+        "image": "https://images.unsplash.com/photo-1571206508927-2ef3026ada5d?w=1600&q=80&auto=format",
         "start_text": {
           "ar": "ابدأ الاختبار",
           "en": "Start the quiz"
@@ -653,22 +690,22 @@
         "posts": [
           {
             "image": "https://cdn.files.salla.network/other/1384584890/489e8ded-0fd0-43bb-a425-b0f5961d1c69-original.webp",
-            "product_1": 1456761697,
+            "product_1": 1341319484,
             "link": "#"
           },
           {
             "image": "https://cdn.files.salla.network/other/1384584890/ea754e84-9999-4f87-bdbc-5f53c364cdcb-original.webp",
-            "product_1": 84888672,
+            "product_1": 1281797791,
             "link": "#"
           },
           {
             "image": "https://cdn.files.salla.network/other/1384584890/73c3f8ff-c4fd-4d2b-aed2-0fb8e11bf55c-original.webp",
-            "product_1": 723660135,
+            "product_1": 1674360420,
             "link": "#"
           },
           {
             "image": "https://cdn.files.salla.network/other/1384584890/55ba3082-e92e-471f-a468-2f4b8295daf6-original.webp",
-            "product_1": 1497697894,
+            "product_1": 300777564,
             "link": "#"
           }
         ],
@@ -685,7 +722,7 @@
       "fields": {
         "photo_side": "start",
         "main_photo": "https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=1600&q=80&auto=format",
-        "inset_photo": "https://cdn.files.salla.network/products/1384584890/65f121c8-5f38-4c86-906b-7b09bfdf4d28-original.webp",
+        "inset_photo": "https://images.unsplash.com/photo-1627809381019-976c0d1adc98?w=1600&q=80&auto=format",
         "seal_text": {
           "ar": "منذ 2015",
           "en": "Since 2015"
@@ -766,8 +803,8 @@
             "stars": "5",
             "photo": "",
             "words": {
-              "ar": "عطر ليالي الورد ثباته رائع طوال اليوم، والتغليف فخم جداً",
-              "en": "Rose Nights lasts all day and the packaging feels truly luxurious"
+              "ar": "عطر ريشة الورد ثباته رائع طوال اليوم، والتغليف فخم جداً",
+              "en": "Rose Feather lasts all day and the packaging feels truly luxurious"
             }
           },
           {
@@ -782,8 +819,8 @@
             "stars": "5",
             "photo": "",
             "words": {
-              "ar": "دهن العود الهندي أصلي ورائحته غنية، والتوصيل كان سريع",
-              "en": "The Royal Indian oud is rich and authentic, and delivery was fast"
+              "ar": "دهن العود الكمبودي أصلي ورائحته غنية، والتوصيل كان سريع",
+              "en": "The Cambodian oud oil is rich and authentic, and delivery was fast"
             }
           },
           {
@@ -798,8 +835,8 @@
             "stars": "5",
             "photo": "",
             "words": {
-              "ar": "طلبت بوكس الهدايا لأمي ووصل مغلّف بشكل أنيق جداً",
-              "en": "I ordered the gift box for my mother and it arrived beautifully wrapped"
+              "ar": "طلبت بوكس هدية التوأم لأمي ووصل مغلّف بشكل أنيق جداً",
+              "en": "I ordered the Twin Gift Box for my mother and it arrived beautifully wrapped"
             }
           }
         ],
@@ -836,7 +873,7 @@
             },
             "reply": {
               "ar": "من 2 إلى 5 أيام عمل داخل المملكة.",
-              "en": "Usually 2–4 business days within the Kingdom, with free shipping on orders over 300 SAR."
+              "en": "2 to 5 business days within the Kingdom."
             },
             "topic": {
               "ar": "الشحن",
@@ -863,8 +900,8 @@
               "en": "Can I return a product?"
             },
             "reply": {
-              "ar": "يمكنك الاسترجاع خلال ٧ أيام طالما المنتج لم يُفتح وبحالته الأصلية.",
-              "en": "You can return within 7 days as long as the product is unopened and in its original condition."
+              "ar": "يمكنك الاسترجاع خلال 14 يومًا من الاستلام طالما المنتج لم يُفتح وبحالته الأصلية.",
+              "en": "You can return within 14 days of delivery as long as the product is unopened and in its original condition."
             },
             "topic": {
               "ar": "الاسترجاع",
