@@ -14,6 +14,9 @@ vi.mock('@tanstack/react-router', () => ({
   Outlet: () => null,
 }));
 vi.mock('@tanstack/react-router-devtools', () => ({ TanStackRouterDevtools: () => null }));
+vi.mock('@salla.sa/twilight-components-react/search', () => ({
+  SallaSearch: () => <salla-search />,
+}));
 vi.mock('@salla.sa/twilight-theme-engine', () => ({
   TwilightProvider: ({ children }: { children?: unknown }) => children,
 }));
@@ -45,5 +48,14 @@ describe('root head', () => {
       [HOME_ROUTE_ID]: '.home{color:red}',
       [PRODUCT_ROUTE_ID]: '.pdp{color:blue}',
     });
+  });
+
+  it('mounts the store search modal once, in the root layout', async () => {
+    const { Route } = await import('../../app/routes/__root');
+    const Shell = (Route as unknown as { shellComponent: ComponentType }).shellComponent;
+
+    const html = renderToString(<Shell />);
+
+    expect(html.match(/<salla-search/g)).toHaveLength(1);
   });
 });

@@ -8,6 +8,7 @@ import {
   ThemeStylesheet,
 } from '@salla.sa/twilight-theme-engine/tanstack';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
+import { SallaSearch } from '@salla.sa/twilight-components-react/search';
 import themeTranslations from 'virtual:twilight/theme-translations';
 import devSchema from 'virtual:twilight/schema';
 import { ThemeLayout } from '../components/layout/ThemeLayout';
@@ -95,6 +96,9 @@ function RootComponent() {
           toastMobilePosition="top-center"
         >
           <Outlet />
+          {/* The store's single search modal, opened by the header and bottom-bar
+              search buttons through the `search::open` event. */}
+          <SallaSearch suppressHydrationWarning />
         </TwilightProvider>
         <TanStackRouterDevtools position="bottom-right" />
         {DevSettingsWidget && (

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
-import { SallaSearch } from '@salla.sa/twilight-components-react/search';
 import { SallaUserMenu } from '@salla.sa/twilight-components-react/user-menu';
 import { SallaCartSummary } from '@salla.sa/twilight-components-react/cart-summary';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
@@ -17,7 +16,7 @@ import { HeaderTopnav } from './HeaderTopnav';
 import { HeaderLocalization } from './HeaderLocalization';
 import { ThemeToggle } from './ThemeToggle';
 
-/** Opens the Salla search modal (the `<SallaSearch />` at the end of the header). */
+/** Opens the Salla search modal (the `<SallaSearch />` mounted once in `routes/__root.tsx`). */
 const openSearch = () => window.salla?.event?.dispatch('search::open');
 
 const openScopes = () => window.salla?.event?.dispatch('scopes::open');
@@ -68,7 +67,7 @@ function ScopeButton({ label, icon }: { label: string; icon?: string }) {
  *
  * The menu opens a slide-in drawer at every breakpoint ({@link HeaderNav}); the
  * search icon opens the Salla search modal through the `search::open` event
- * (the `<SallaSearch />` instance mounted at the end of this header). Styling
+ * (the `<SallaSearch />` instance mounted once in `routes/__root.tsx`). Styling
  * lives in `styles/04-components/header.scss`. The `header:start` / `header:end`
  * hook slots are kept for installed apps.
  *
@@ -396,8 +395,6 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       </div>
 
       <HeaderNav open={navOpen} onClose={() => setNavOpen(false)} />
-
-      <SallaSearch suppressHydrationWarning />
 
       <HookSlot name="header:end" />
     </header>
