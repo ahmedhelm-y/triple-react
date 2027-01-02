@@ -1277,3 +1277,61 @@ body.trans_header #main-content .s-block--hero-stage:first-of-type {
 .site-header__cats {
   @apply hidden;
 }
+
+/* Light/dark toggle icon (`ThemeToggle.tsx`): a sun with beams in light mode that morphs into a
+   crescent moon in dark mode. Port of the Twig `.sun-and-moon` rules. Without them the icon
+   stayed a sun whatever the mode. */
+.sun-and-moon > .sun,
+.sun-and-moon > .sun-beams,
+.sun-and-moon > .moon {
+  transform-origin: center;
+}
+.sun-and-moon > .sun-beams {
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+.dark .sun-and-moon > .sun {
+  transform: scale(1.75);
+}
+.dark .sun-and-moon > .sun-beams {
+  opacity: 0;
+}
+.dark .sun-and-moon > .moon > circle {
+  transform: translateX(-7px);
+}
+@supports (cx: 1) {
+  .dark .sun-and-moon > .moon > circle {
+    cx: 17;
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sun-and-moon > .sun {
+    transition: transform 0.5s cubic-bezier(0.5, 1.5, 0.75, 1.25);
+  }
+  .sun-and-moon > .sun-beams {
+    transition:
+      transform 0.5s cubic-bezier(0.5, 1.75, 0.75, 1.25),
+      opacity 0.5s cubic-bezier(0.25, 0, 0.3, 1);
+  }
+  .sun-and-moon .moon > circle {
+    transition: transform 0.25s cubic-bezier(0, 0, 0, 1);
+  }
+  @supports (cx: 1) {
+    .sun-and-moon .moon > circle {
+      transition: cx 0.25s cubic-bezier(0, 0, 0, 1);
+    }
+  }
+  .dark .sun-and-moon > .sun {
+    transition-duration: 0.25s;
+    transition-timing-function: cubic-bezier(0.25, 0, 0.3, 1);
+  }
+  .dark .sun-and-moon > .sun-beams {
+    transform: rotate(-25deg);
+    transition-duration: 0.15s;
+  }
+  .dark .sun-and-moon > .moon > circle {
+    transition-delay: 0.25s;
+    transition-duration: 0.5s;
+  }
+}

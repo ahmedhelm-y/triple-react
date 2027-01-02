@@ -5,6 +5,7 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import { registerNativeBookingHook } from '../../lib/nativeBooking';
+import { useStateClasses } from '../../hooks/useStateClasses';
 import { useVideoProducts, CardVideo } from '../../lib/videoProducts';
 import { Money } from '../common/Money';
 import { TripleQuickView } from './TripleQuickView';
@@ -207,22 +208,53 @@ function WishlistButton({
   label: string;
   extraClass?: string;
 }) {
+  // State classes go through classList: a changing `className` would drop `hydrated` and hide it.
+  const stateRef = useStateClasses({
+    'is-added pulse-anime': inWishlist,
+    'not-added un-favorited': !inWishlist,
+  });
   return (
     <div className="wishlist" data-title={label}>
       <salla-button
+        ref={stateRef}
         shape="icon"
         fill="outline"
         color="primary"
         aria-label="Add or remove to wishlist"
-        className={`btn--wishlist heart-next-add-button animated ${
-          inWishlist ? 'is-added pulse-anime' : 'not-added un-favorited'
-        } ${extraClass}`.trim()}
+        className={`btn--wishlist heart-next-add-button animated ${extraClass}`.trim()}
         data-id={productId}
         onClick={onToggle}
       >
         <i className="sicon-heart" />
       </salla-button>
     </div>
+  );
+}
+
+/** The full-image layout's heart, under the picture next to the add-to-cart icon. */
+function FullImageWishlistButton({
+  productId,
+  inWishlist,
+  onToggle,
+}: {
+  productId: number;
+  inWishlist: boolean;
+  onToggle: () => void;
+}) {
+  const stateRef = useStateClasses({ 'is-added pulse-anime': inWishlist });
+  return (
+    <salla-button
+      ref={stateRef}
+      shape="icon"
+      fill="outline"
+      color="primary"
+      aria-label="wishlist button"
+      className="btn--wishlist animated"
+      data-id={productId}
+      onClick={onToggle}
+    >
+      <i className="sicon-heart" />
+    </salla-button>
   );
 }
 
@@ -877,17 +909,11 @@ export function TripleProductCard(props: TripleProductCardProps) {
                   className="wishlist text-white"
                   data-title={product.is_out_of_stock ? outOfStockLabel : product.add_to_cart_label}
                 >
-                  <salla-button
-                    shape="icon"
-                    fill="outline"
-                    color="primary"
-                    aria-label="wishlist button"
-                    className={`btn--wishlist animated ${inWishlist ? 'is-added pulse-anime' : ''}`.trim()}
-                    data-id={productId}
-                    onClick={() => wishlist.toggle(productId)}
-                  >
-                    <i className="sicon-heart" />
-                  </salla-button>
+                  <FullImageWishlistButton
+                    productId={productId}
+                    inWishlist={inWishlist}
+                    onToggle={() => wishlist.toggle(productId)}
+                  />
                 </div>
               </div>
             ) : null}

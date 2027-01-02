@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
+import { useStateClasses } from '../../hooks/useStateClasses';
 import { TripleProductCard, type TripleProductCardProps } from './TripleProductCard';
 import { Money } from '../common/Money';
 
@@ -81,6 +82,37 @@ function inWishlistNow(id: number): boolean {
   } catch {
     return false;
   }
+}
+
+/** The card's heart. State classes go through classList: a changing `className` would drop
+ *  Stencil's `hydrated` class and hide the button (see `useStateClasses`). */
+function KhadamatyWishlistButton({
+  productId,
+  inWishlist,
+  onToggle,
+}: {
+  productId: number;
+  inWishlist: boolean;
+  onToggle: () => void;
+}) {
+  const stateRef = useStateClasses({
+    's-product-card-wishlist-added pulse-anime': inWishlist,
+    'not-added un-favorited': !inWishlist,
+  });
+  return (
+    <salla-button
+      ref={stateRef}
+      shape="icon"
+      fill="outline"
+      color="light"
+      aria-label="Add or remove to wishlist"
+      className="s-product-card-wishlist-btn animated"
+      data-id={productId}
+      onClick={onToggle}
+    >
+      <i className="sicon-heart" />
+    </salla-button>
+  );
 }
 
 function formatDate(date: string | number): string {
@@ -209,19 +241,11 @@ export function KhadamatyProductCard(props: TripleProductCardProps) {
   );
 
   const wishlistBtn = (
-    <salla-button
-      shape="icon"
-      fill="outline"
-      color="light"
-      aria-label="Add or remove to wishlist"
-      className={`s-product-card-wishlist-btn animated ${
-        inWishlist ? 's-product-card-wishlist-added pulse-anime' : 'not-added un-favorited'
-      }`}
-      data-id={productId}
-      onClick={() => wishlist.toggle(productId)}
-    >
-      <i className="sicon-heart" />
-    </salla-button>
+    <KhadamatyWishlistButton
+      productId={productId}
+      inWishlist={inWishlist}
+      onToggle={() => wishlist.toggle(productId)}
+    />
   );
 
   return (

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
+import { useStateClasses } from '../../hooks/useStateClasses';
 import { Money } from '../common/Money';
 
 /**
@@ -146,6 +147,11 @@ function QuickViewContent({ p, onClose }: { p: any; onClose: () => void }) {
   const wishlist = useWishlist();
   const images: any[] = Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : [];
   const inWishlist = wishlist.has(Number(p.id));
+  // Heart state via classList: a changing `className` would drop `hydrated` and hide the button.
+  const wishlistStateRef = useStateClasses({
+    'is-added pulse-anime': inWishlist,
+    'not-added un-favorited': !inWishlist,
+  });
   const description: string = p.description ? String(p.description).replace(/(<([^>]+)>)/gi, '') : '';
 
   const addLabel = (() => {
@@ -229,7 +235,8 @@ function QuickViewContent({ p, onClose }: { p: any; onClose: () => void }) {
                   ) : null}
                   <div className="quickview-actions rtl:mr-auto ltr:ml-auto">
                     <salla-button
-                      className={`btn--wishlist ${inWishlist ? 'is-added pulse-anime' : 'not-added un-favorited'}`}
+                      ref={wishlistStateRef}
+                      className="btn--wishlist"
                       data-id={p.id}
                       shape="icon"
                       fill="outline"
